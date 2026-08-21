@@ -1,0 +1,2997 @@
+
+Team_2.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         000013b8  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000052  00800060  000013b8  0000144c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          0000000a  008000b2  008000b2  0000149e  2**0
+                  ALLOC
+  3 .comment      0000005c  00000000  00000000  0000149e  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  000014fc  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000200  00000000  00000000  00001538  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   000025c5  00000000  00000000  00001738  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 00000bd5  00000000  00000000  00003cfd  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00001060  00000000  00000000  000048d2  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  00000480  00000000  00000000  00005934  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    0000078a  00000000  00000000  00005db4  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000e42  00000000  00000000  0000653e  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 00000180  00000000  00000000  00007380  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+       0:	0c 94 2a 00 	jmp	0x54	; 0x54 <__ctors_end>
+       4:	0c 94 38 02 	jmp	0x470	; 0x470 <__vector_1>
+       8:	0c 94 60 02 	jmp	0x4c0	; 0x4c0 <__vector_2>
+       c:	0c 94 88 02 	jmp	0x510	; 0x510 <__vector_3>
+      10:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      14:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      18:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      1c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      20:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      24:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      28:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      2c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      30:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      34:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      38:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      3c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      40:	0c 94 7f 00 	jmp	0xfe	; 0xfe <__vector_16>
+      44:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      48:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      4c:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+      50:	0c 94 47 00 	jmp	0x8e	; 0x8e <__bad_interrupt>
+
+00000054 <__ctors_end>:
+      54:	11 24       	eor	r1, r1
+      56:	1f be       	out	0x3f, r1	; 63
+      58:	cf e5       	ldi	r28, 0x5F	; 95
+      5a:	d8 e0       	ldi	r29, 0x08	; 8
+      5c:	de bf       	out	0x3e, r29	; 62
+      5e:	cd bf       	out	0x3d, r28	; 61
+
+00000060 <__do_copy_data>:
+      60:	10 e0       	ldi	r17, 0x00	; 0
+      62:	a0 e6       	ldi	r26, 0x60	; 96
+      64:	b0 e0       	ldi	r27, 0x00	; 0
+      66:	e8 eb       	ldi	r30, 0xB8	; 184
+      68:	f3 e1       	ldi	r31, 0x13	; 19
+      6a:	02 c0       	rjmp	.+4      	; 0x70 <__do_copy_data+0x10>
+      6c:	05 90       	lpm	r0, Z+
+      6e:	0d 92       	st	X+, r0
+      70:	a2 3b       	cpi	r26, 0xB2	; 178
+      72:	b1 07       	cpc	r27, r17
+      74:	d9 f7       	brne	.-10     	; 0x6c <__do_copy_data+0xc>
+
+00000076 <__do_clear_bss>:
+      76:	20 e0       	ldi	r18, 0x00	; 0
+      78:	a2 eb       	ldi	r26, 0xB2	; 178
+      7a:	b0 e0       	ldi	r27, 0x00	; 0
+      7c:	01 c0       	rjmp	.+2      	; 0x80 <.do_clear_bss_start>
+
+0000007e <.do_clear_bss_loop>:
+      7e:	1d 92       	st	X+, r1
+
+00000080 <.do_clear_bss_start>:
+      80:	ac 3b       	cpi	r26, 0xBC	; 188
+      82:	b2 07       	cpc	r27, r18
+      84:	e1 f7       	brne	.-8      	; 0x7e <.do_clear_bss_loop>
+      86:	0e 94 4b 04 	call	0x896	; 0x896 <main>
+      8a:	0c 94 da 09 	jmp	0x13b4	; 0x13b4 <_exit>
+
+0000008e <__bad_interrupt>:
+      8e:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
+
+00000092 <ADC_INIT>:
+{
+
+	if(ptr_adc!=NULL)
+	{
+	
+	 ptr_ArrCallBack[0]= ptr_adc;
+      92:	87 b1       	in	r24, 0x07	; 7
+      94:	80 64       	ori	r24, 0x40	; 64
+      96:	87 b9       	out	0x07, r24	; 7
+      98:	87 b1       	in	r24, 0x07	; 7
+      9a:	8f 77       	andi	r24, 0x7F	; 127
+      9c:	87 b9       	out	0x07, r24	; 7
+      9e:	87 b1       	in	r24, 0x07	; 7
+      a0:	8f 7d       	andi	r24, 0xDF	; 223
+      a2:	87 b9       	out	0x07, r24	; 7
+      a4:	86 b1       	in	r24, 0x06	; 6
+      a6:	81 60       	ori	r24, 0x01	; 1
+      a8:	86 b9       	out	0x06, r24	; 6
+      aa:	86 b1       	in	r24, 0x06	; 6
+      ac:	82 60       	ori	r24, 0x02	; 2
+      ae:	86 b9       	out	0x06, r24	; 6
+      b0:	86 b1       	in	r24, 0x06	; 6
+      b2:	84 60       	ori	r24, 0x04	; 4
+      b4:	86 b9       	out	0x06, r24	; 6
+      b6:	86 b1       	in	r24, 0x06	; 6
+      b8:	8f 77       	andi	r24, 0x7F	; 127
+      ba:	86 b9       	out	0x06, r24	; 6
+      bc:	86 b1       	in	r24, 0x06	; 6
+      be:	87 7f       	andi	r24, 0xF7	; 247
+      c0:	86 b9       	out	0x06, r24	; 6
+      c2:	86 b1       	in	r24, 0x06	; 6
+      c4:	80 61       	ori	r24, 0x10	; 16
+      c6:	86 b9       	out	0x06, r24	; 6
+      c8:	86 b1       	in	r24, 0x06	; 6
+      ca:	80 68       	ori	r24, 0x80	; 128
+      cc:	86 b9       	out	0x06, r24	; 6
+      ce:	08 95       	ret
+
+000000d0 <ADC_CHANNEL_SELECT>:
+      d0:	97 b1       	in	r25, 0x07	; 7
+      d2:	90 7e       	andi	r25, 0xE0	; 224
+      d4:	97 b9       	out	0x07, r25	; 7
+      d6:	97 b1       	in	r25, 0x07	; 7
+      d8:	89 2b       	or	r24, r25
+      da:	87 b9       	out	0x07, r24	; 7
+      dc:	08 95       	ret
+
+000000de <ADC_START_CONVERSION>:
+      de:	86 b1       	in	r24, 0x06	; 6
+      e0:	80 64       	ori	r24, 0x40	; 64
+      e2:	86 b9       	out	0x06, r24	; 6
+      e4:	08 95       	ret
+
+000000e6 <ADC_Read_value>:
+      e6:	0e 94 68 00 	call	0xd0	; 0xd0 <ADC_CHANNEL_SELECT>
+      ea:	0e 94 6f 00 	call	0xde	; 0xde <ADC_START_CONVERSION>
+      ee:	34 9b       	sbis	0x06, 4	; 6
+      f0:	fe cf       	rjmp	.-4      	; 0xee <ADC_Read_value+0x8>
+      f2:	86 b1       	in	r24, 0x06	; 6
+      f4:	80 61       	ori	r24, 0x10	; 16
+      f6:	86 b9       	out	0x06, r24	; 6
+      f8:	84 b1       	in	r24, 0x04	; 4
+      fa:	95 b1       	in	r25, 0x05	; 5
+      fc:	08 95       	ret
+
+000000fe <__vector_16>:
+
+
+
+void  __vector_16() __attribute__((signal)) ;
+void __vector_16 ()
+{
+      fe:	1f 92       	push	r1
+     100:	0f 92       	push	r0
+     102:	0f b6       	in	r0, 0x3f	; 63
+     104:	0f 92       	push	r0
+     106:	11 24       	eor	r1, r1
+     108:	2f 93       	push	r18
+     10a:	3f 93       	push	r19
+     10c:	4f 93       	push	r20
+     10e:	5f 93       	push	r21
+     110:	6f 93       	push	r22
+     112:	7f 93       	push	r23
+     114:	8f 93       	push	r24
+     116:	9f 93       	push	r25
+     118:	af 93       	push	r26
+     11a:	bf 93       	push	r27
+     11c:	ef 93       	push	r30
+     11e:	ff 93       	push	r31
+	/* Clear  Interrupt flag PIF */
+	SET_BIT(ADCSRA,4);
+     120:	86 b1       	in	r24, 0x06	; 6
+     122:	80 61       	ori	r24, 0x10	; 16
+     124:	86 b9       	out	0x06, r24	; 6
+
+	/*CALLBACK FUNCTION*/
+	ptr_ArrCallBack[0]();
+     126:	e0 91 b2 00 	lds	r30, 0x00B2	; 0x8000b2 <__data_end>
+     12a:	f0 91 b3 00 	lds	r31, 0x00B3	; 0x8000b3 <__data_end+0x1>
+     12e:	09 95       	icall
+
+
+}
+     130:	ff 91       	pop	r31
+     132:	ef 91       	pop	r30
+     134:	bf 91       	pop	r27
+     136:	af 91       	pop	r26
+     138:	9f 91       	pop	r25
+     13a:	8f 91       	pop	r24
+     13c:	7f 91       	pop	r23
+     13e:	6f 91       	pop	r22
+     140:	5f 91       	pop	r21
+     142:	4f 91       	pop	r20
+     144:	3f 91       	pop	r19
+     146:	2f 91       	pop	r18
+     148:	0f 90       	pop	r0
+     14a:	0f be       	out	0x3f, r0	; 63
+     14c:	0f 90       	pop	r0
+     14e:	1f 90       	pop	r1
+     150:	18 95       	reti
+
+00000152 <DIO_voidSetPortDirection>:
+	{
+
+	case PORTA_ID :   PORTA_REG= copy_u8PortVal ; break ;
+	case PORTB_ID :   PORTD_REG= copy_u8PortVal ; break ;
+	case PORTC_ID :   PORTC_REG= copy_u8PortVal ; break ;
+	case PORTD_ID :   PORTD_REG= copy_u8PortVal ; break ;
+     152:	81 30       	cpi	r24, 0x01	; 1
+     154:	41 f0       	breq	.+16     	; 0x166 <DIO_voidSetPortDirection+0x14>
+     156:	28 f0       	brcs	.+10     	; 0x162 <DIO_voidSetPortDirection+0x10>
+     158:	82 30       	cpi	r24, 0x02	; 2
+     15a:	39 f0       	breq	.+14     	; 0x16a <DIO_voidSetPortDirection+0x18>
+     15c:	83 30       	cpi	r24, 0x03	; 3
+     15e:	39 f0       	breq	.+14     	; 0x16e <DIO_voidSetPortDirection+0x1c>
+     160:	08 95       	ret
+     162:	6a bb       	out	0x1a, r22	; 26
+     164:	08 95       	ret
+     166:	67 bb       	out	0x17, r22	; 23
+     168:	08 95       	ret
+     16a:	64 bb       	out	0x14, r22	; 20
+     16c:	08 95       	ret
+     16e:	61 bb       	out	0x11, r22	; 17
+     170:	08 95       	ret
+
+00000172 <DIO_voidSetPinDirection>:
+
+
+
+void	DIO_voidSetPinDirection(u8 Copy_u8PortID,u8 Copy_u8PinID,u8 Copy_u8PinDir)
+{
+	if(Copy_u8PinID>=PIN0&&Copy_u8PinID<=PIN7)
+     172:	68 30       	cpi	r22, 0x08	; 8
+     174:	08 f0       	brcs	.+2      	; 0x178 <DIO_voidSetPinDirection+0x6>
+     176:	6f c0       	rjmp	.+222    	; 0x256 <DIO_voidSetPinDirection+0xe4>
+	{
+		if(Copy_u8PinDir==PIN_OUTPUT)//Output
+     178:	41 30       	cpi	r20, 0x01	; 1
+     17a:	a1 f5       	brne	.+104    	; 0x1e4 <DIO_voidSetPinDirection+0x72>
+		{
+			switch(Copy_u8PortID)
+     17c:	81 30       	cpi	r24, 0x01	; 1
+     17e:	89 f0       	breq	.+34     	; 0x1a2 <DIO_voidSetPinDirection+0x30>
+     180:	28 f0       	brcs	.+10     	; 0x18c <DIO_voidSetPinDirection+0x1a>
+     182:	82 30       	cpi	r24, 0x02	; 2
+     184:	c9 f0       	breq	.+50     	; 0x1b8 <DIO_voidSetPinDirection+0x46>
+     186:	83 30       	cpi	r24, 0x03	; 3
+     188:	11 f1       	breq	.+68     	; 0x1ce <DIO_voidSetPinDirection+0x5c>
+     18a:	08 95       	ret
+			{
+			case PORTA_ID:    SET_BIT(DDRA_REG,Copy_u8PinID); break;
+     18c:	2a b3       	in	r18, 0x1a	; 26
+     18e:	81 e0       	ldi	r24, 0x01	; 1
+     190:	90 e0       	ldi	r25, 0x00	; 0
+     192:	02 c0       	rjmp	.+4      	; 0x198 <DIO_voidSetPinDirection+0x26>
+     194:	88 0f       	add	r24, r24
+     196:	99 1f       	adc	r25, r25
+     198:	6a 95       	dec	r22
+     19a:	e2 f7       	brpl	.-8      	; 0x194 <DIO_voidSetPinDirection+0x22>
+     19c:	82 2b       	or	r24, r18
+     19e:	8a bb       	out	0x1a, r24	; 26
+     1a0:	08 95       	ret
+			case PORTB_ID:    SET_BIT(DDRB_REG,Copy_u8PinID); break;
+     1a2:	27 b3       	in	r18, 0x17	; 23
+     1a4:	81 e0       	ldi	r24, 0x01	; 1
+     1a6:	90 e0       	ldi	r25, 0x00	; 0
+     1a8:	02 c0       	rjmp	.+4      	; 0x1ae <DIO_voidSetPinDirection+0x3c>
+     1aa:	88 0f       	add	r24, r24
+     1ac:	99 1f       	adc	r25, r25
+     1ae:	6a 95       	dec	r22
+     1b0:	e2 f7       	brpl	.-8      	; 0x1aa <DIO_voidSetPinDirection+0x38>
+     1b2:	82 2b       	or	r24, r18
+     1b4:	87 bb       	out	0x17, r24	; 23
+     1b6:	08 95       	ret
+			case PORTC_ID:    SET_BIT(DDRC_REG,Copy_u8PinID); break;
+     1b8:	24 b3       	in	r18, 0x14	; 20
+     1ba:	81 e0       	ldi	r24, 0x01	; 1
+     1bc:	90 e0       	ldi	r25, 0x00	; 0
+     1be:	02 c0       	rjmp	.+4      	; 0x1c4 <DIO_voidSetPinDirection+0x52>
+     1c0:	88 0f       	add	r24, r24
+     1c2:	99 1f       	adc	r25, r25
+     1c4:	6a 95       	dec	r22
+     1c6:	e2 f7       	brpl	.-8      	; 0x1c0 <DIO_voidSetPinDirection+0x4e>
+     1c8:	82 2b       	or	r24, r18
+     1ca:	84 bb       	out	0x14, r24	; 20
+     1cc:	08 95       	ret
+			case PORTD_ID:    SET_BIT(DDRD_REG,Copy_u8PinID); break;
+     1ce:	21 b3       	in	r18, 0x11	; 17
+     1d0:	81 e0       	ldi	r24, 0x01	; 1
+     1d2:	90 e0       	ldi	r25, 0x00	; 0
+     1d4:	02 c0       	rjmp	.+4      	; 0x1da <DIO_voidSetPinDirection+0x68>
+     1d6:	88 0f       	add	r24, r24
+     1d8:	99 1f       	adc	r25, r25
+     1da:	6a 95       	dec	r22
+     1dc:	e2 f7       	brpl	.-8      	; 0x1d6 <DIO_voidSetPinDirection+0x64>
+     1de:	82 2b       	or	r24, r18
+     1e0:	81 bb       	out	0x11, r24	; 17
+     1e2:	08 95       	ret
+
+			default:   break;
+
+			}
+		}
+		else if(Copy_u8PinDir==PIN_INPUT)//Input
+     1e4:	41 11       	cpse	r20, r1
+     1e6:	37 c0       	rjmp	.+110    	; 0x256 <DIO_voidSetPinDirection+0xe4>
+		{
+			switch(Copy_u8PortID)
+     1e8:	81 30       	cpi	r24, 0x01	; 1
+     1ea:	91 f0       	breq	.+36     	; 0x210 <DIO_voidSetPinDirection+0x9e>
+     1ec:	28 f0       	brcs	.+10     	; 0x1f8 <DIO_voidSetPinDirection+0x86>
+     1ee:	82 30       	cpi	r24, 0x02	; 2
+     1f0:	d9 f0       	breq	.+54     	; 0x228 <DIO_voidSetPinDirection+0xb6>
+     1f2:	83 30       	cpi	r24, 0x03	; 3
+     1f4:	29 f1       	breq	.+74     	; 0x240 <DIO_voidSetPinDirection+0xce>
+     1f6:	08 95       	ret
+			{
+			case PORTA_ID:   CLR_BIT(DDRA_REG,Copy_u8PinID); break;
+     1f8:	2a b3       	in	r18, 0x1a	; 26
+     1fa:	81 e0       	ldi	r24, 0x01	; 1
+     1fc:	90 e0       	ldi	r25, 0x00	; 0
+     1fe:	02 c0       	rjmp	.+4      	; 0x204 <DIO_voidSetPinDirection+0x92>
+     200:	88 0f       	add	r24, r24
+     202:	99 1f       	adc	r25, r25
+     204:	6a 95       	dec	r22
+     206:	e2 f7       	brpl	.-8      	; 0x200 <DIO_voidSetPinDirection+0x8e>
+     208:	80 95       	com	r24
+     20a:	82 23       	and	r24, r18
+     20c:	8a bb       	out	0x1a, r24	; 26
+     20e:	08 95       	ret
+			case PORTB_ID:   CLR_BIT(DDRB_REG,Copy_u8PinID); break;
+     210:	27 b3       	in	r18, 0x17	; 23
+     212:	81 e0       	ldi	r24, 0x01	; 1
+     214:	90 e0       	ldi	r25, 0x00	; 0
+     216:	02 c0       	rjmp	.+4      	; 0x21c <DIO_voidSetPinDirection+0xaa>
+     218:	88 0f       	add	r24, r24
+     21a:	99 1f       	adc	r25, r25
+     21c:	6a 95       	dec	r22
+     21e:	e2 f7       	brpl	.-8      	; 0x218 <DIO_voidSetPinDirection+0xa6>
+     220:	80 95       	com	r24
+     222:	82 23       	and	r24, r18
+     224:	87 bb       	out	0x17, r24	; 23
+     226:	08 95       	ret
+			case PORTC_ID:   CLR_BIT(DDRC_REG,Copy_u8PinID); break;
+     228:	24 b3       	in	r18, 0x14	; 20
+     22a:	81 e0       	ldi	r24, 0x01	; 1
+     22c:	90 e0       	ldi	r25, 0x00	; 0
+     22e:	02 c0       	rjmp	.+4      	; 0x234 <DIO_voidSetPinDirection+0xc2>
+     230:	88 0f       	add	r24, r24
+     232:	99 1f       	adc	r25, r25
+     234:	6a 95       	dec	r22
+     236:	e2 f7       	brpl	.-8      	; 0x230 <DIO_voidSetPinDirection+0xbe>
+     238:	80 95       	com	r24
+     23a:	82 23       	and	r24, r18
+     23c:	84 bb       	out	0x14, r24	; 20
+     23e:	08 95       	ret
+			case PORTD_ID:   CLR_BIT(DDRD_REG,Copy_u8PinID); break;
+     240:	21 b3       	in	r18, 0x11	; 17
+     242:	81 e0       	ldi	r24, 0x01	; 1
+     244:	90 e0       	ldi	r25, 0x00	; 0
+     246:	02 c0       	rjmp	.+4      	; 0x24c <DIO_voidSetPinDirection+0xda>
+     248:	88 0f       	add	r24, r24
+     24a:	99 1f       	adc	r25, r25
+     24c:	6a 95       	dec	r22
+     24e:	e2 f7       	brpl	.-8      	; 0x248 <DIO_voidSetPinDirection+0xd6>
+     250:	80 95       	com	r24
+     252:	82 23       	and	r24, r18
+     254:	81 bb       	out	0x11, r24	; 17
+     256:	08 95       	ret
+
+00000258 <DIO_voidSetPinValue>:
+	}
+
+}
+void    DIO_voidSetPinValue(u8 Copy_u8PortID,u8 Copy_u8PinID,u8 Copy_u8PinValue)
+{
+	if(Copy_u8PinID>=PIN0&&Copy_u8PinID<=PIN7)
+     258:	68 30       	cpi	r22, 0x08	; 8
+     25a:	08 f0       	brcs	.+2      	; 0x25e <DIO_voidSetPinValue+0x6>
+     25c:	6f c0       	rjmp	.+222    	; 0x33c <DIO_voidSetPinValue+0xe4>
+	{
+		if(Copy_u8PinValue==PIN_HIGH)//High
+     25e:	41 30       	cpi	r20, 0x01	; 1
+     260:	a1 f5       	brne	.+104    	; 0x2ca <DIO_voidSetPinValue+0x72>
+		{
+
+			switch(Copy_u8PortID)
+     262:	81 30       	cpi	r24, 0x01	; 1
+     264:	89 f0       	breq	.+34     	; 0x288 <DIO_voidSetPinValue+0x30>
+     266:	28 f0       	brcs	.+10     	; 0x272 <DIO_voidSetPinValue+0x1a>
+     268:	82 30       	cpi	r24, 0x02	; 2
+     26a:	c9 f0       	breq	.+50     	; 0x29e <DIO_voidSetPinValue+0x46>
+     26c:	83 30       	cpi	r24, 0x03	; 3
+     26e:	11 f1       	breq	.+68     	; 0x2b4 <DIO_voidSetPinValue+0x5c>
+     270:	08 95       	ret
+			{
+			case PORTA_ID :    SET_BIT(PORTA_REG,Copy_u8PinID); break;
+     272:	2b b3       	in	r18, 0x1b	; 27
+     274:	81 e0       	ldi	r24, 0x01	; 1
+     276:	90 e0       	ldi	r25, 0x00	; 0
+     278:	02 c0       	rjmp	.+4      	; 0x27e <DIO_voidSetPinValue+0x26>
+     27a:	88 0f       	add	r24, r24
+     27c:	99 1f       	adc	r25, r25
+     27e:	6a 95       	dec	r22
+     280:	e2 f7       	brpl	.-8      	; 0x27a <DIO_voidSetPinValue+0x22>
+     282:	82 2b       	or	r24, r18
+     284:	8b bb       	out	0x1b, r24	; 27
+     286:	08 95       	ret
+			case PORTB_ID :    SET_BIT(PORTB_REG,Copy_u8PinID); break;
+     288:	28 b3       	in	r18, 0x18	; 24
+     28a:	81 e0       	ldi	r24, 0x01	; 1
+     28c:	90 e0       	ldi	r25, 0x00	; 0
+     28e:	02 c0       	rjmp	.+4      	; 0x294 <DIO_voidSetPinValue+0x3c>
+     290:	88 0f       	add	r24, r24
+     292:	99 1f       	adc	r25, r25
+     294:	6a 95       	dec	r22
+     296:	e2 f7       	brpl	.-8      	; 0x290 <DIO_voidSetPinValue+0x38>
+     298:	82 2b       	or	r24, r18
+     29a:	88 bb       	out	0x18, r24	; 24
+     29c:	08 95       	ret
+			case PORTC_ID :    SET_BIT(PORTC_REG,Copy_u8PinID); break;
+     29e:	25 b3       	in	r18, 0x15	; 21
+     2a0:	81 e0       	ldi	r24, 0x01	; 1
+     2a2:	90 e0       	ldi	r25, 0x00	; 0
+     2a4:	02 c0       	rjmp	.+4      	; 0x2aa <DIO_voidSetPinValue+0x52>
+     2a6:	88 0f       	add	r24, r24
+     2a8:	99 1f       	adc	r25, r25
+     2aa:	6a 95       	dec	r22
+     2ac:	e2 f7       	brpl	.-8      	; 0x2a6 <DIO_voidSetPinValue+0x4e>
+     2ae:	82 2b       	or	r24, r18
+     2b0:	85 bb       	out	0x15, r24	; 21
+     2b2:	08 95       	ret
+			case PORTD_ID :    SET_BIT(PORTD_REG,Copy_u8PinID); break;
+     2b4:	22 b3       	in	r18, 0x12	; 18
+     2b6:	81 e0       	ldi	r24, 0x01	; 1
+     2b8:	90 e0       	ldi	r25, 0x00	; 0
+     2ba:	02 c0       	rjmp	.+4      	; 0x2c0 <DIO_voidSetPinValue+0x68>
+     2bc:	88 0f       	add	r24, r24
+     2be:	99 1f       	adc	r25, r25
+     2c0:	6a 95       	dec	r22
+     2c2:	e2 f7       	brpl	.-8      	; 0x2bc <DIO_voidSetPinValue+0x64>
+     2c4:	82 2b       	or	r24, r18
+     2c6:	82 bb       	out	0x12, r24	; 18
+     2c8:	08 95       	ret
+
+			}
+		}
+		else if(Copy_u8PinValue==PIN_LOW)//Low
+     2ca:	41 11       	cpse	r20, r1
+     2cc:	37 c0       	rjmp	.+110    	; 0x33c <DIO_voidSetPinValue+0xe4>
+		{
+			switch(Copy_u8PortID)
+     2ce:	81 30       	cpi	r24, 0x01	; 1
+     2d0:	91 f0       	breq	.+36     	; 0x2f6 <DIO_voidSetPinValue+0x9e>
+     2d2:	28 f0       	brcs	.+10     	; 0x2de <DIO_voidSetPinValue+0x86>
+     2d4:	82 30       	cpi	r24, 0x02	; 2
+     2d6:	d9 f0       	breq	.+54     	; 0x30e <DIO_voidSetPinValue+0xb6>
+     2d8:	83 30       	cpi	r24, 0x03	; 3
+     2da:	29 f1       	breq	.+74     	; 0x326 <DIO_voidSetPinValue+0xce>
+     2dc:	08 95       	ret
+			{
+			case PORTA_ID : CLR_BIT(PORTA_REG,Copy_u8PinID); break ;
+     2de:	2b b3       	in	r18, 0x1b	; 27
+     2e0:	81 e0       	ldi	r24, 0x01	; 1
+     2e2:	90 e0       	ldi	r25, 0x00	; 0
+     2e4:	02 c0       	rjmp	.+4      	; 0x2ea <DIO_voidSetPinValue+0x92>
+     2e6:	88 0f       	add	r24, r24
+     2e8:	99 1f       	adc	r25, r25
+     2ea:	6a 95       	dec	r22
+     2ec:	e2 f7       	brpl	.-8      	; 0x2e6 <DIO_voidSetPinValue+0x8e>
+     2ee:	80 95       	com	r24
+     2f0:	82 23       	and	r24, r18
+     2f2:	8b bb       	out	0x1b, r24	; 27
+     2f4:	08 95       	ret
+			case PORTB_ID : CLR_BIT(PORTB_REG,Copy_u8PinID); break ;
+     2f6:	28 b3       	in	r18, 0x18	; 24
+     2f8:	81 e0       	ldi	r24, 0x01	; 1
+     2fa:	90 e0       	ldi	r25, 0x00	; 0
+     2fc:	02 c0       	rjmp	.+4      	; 0x302 <DIO_voidSetPinValue+0xaa>
+     2fe:	88 0f       	add	r24, r24
+     300:	99 1f       	adc	r25, r25
+     302:	6a 95       	dec	r22
+     304:	e2 f7       	brpl	.-8      	; 0x2fe <DIO_voidSetPinValue+0xa6>
+     306:	80 95       	com	r24
+     308:	82 23       	and	r24, r18
+     30a:	88 bb       	out	0x18, r24	; 24
+     30c:	08 95       	ret
+			case PORTC_ID : CLR_BIT(PORTC_REG,Copy_u8PinID) ;break ;
+     30e:	25 b3       	in	r18, 0x15	; 21
+     310:	81 e0       	ldi	r24, 0x01	; 1
+     312:	90 e0       	ldi	r25, 0x00	; 0
+     314:	02 c0       	rjmp	.+4      	; 0x31a <DIO_voidSetPinValue+0xc2>
+     316:	88 0f       	add	r24, r24
+     318:	99 1f       	adc	r25, r25
+     31a:	6a 95       	dec	r22
+     31c:	e2 f7       	brpl	.-8      	; 0x316 <DIO_voidSetPinValue+0xbe>
+     31e:	80 95       	com	r24
+     320:	82 23       	and	r24, r18
+     322:	85 bb       	out	0x15, r24	; 21
+     324:	08 95       	ret
+			case PORTD_ID : CLR_BIT(PORTD_REG,Copy_u8PinID) ;break ;
+     326:	22 b3       	in	r18, 0x12	; 18
+     328:	81 e0       	ldi	r24, 0x01	; 1
+     32a:	90 e0       	ldi	r25, 0x00	; 0
+     32c:	02 c0       	rjmp	.+4      	; 0x332 <DIO_voidSetPinValue+0xda>
+     32e:	88 0f       	add	r24, r24
+     330:	99 1f       	adc	r25, r25
+     332:	6a 95       	dec	r22
+     334:	e2 f7       	brpl	.-8      	; 0x32e <DIO_voidSetPinValue+0xd6>
+     336:	80 95       	com	r24
+     338:	82 23       	and	r24, r18
+     33a:	82 bb       	out	0x12, r24	; 18
+     33c:	08 95       	ret
+
+0000033e <DIO_voidGetBitValue>:
+u8 DIO_voidGetBitValue(u8 copy_u8PortID , u8 copy_PinID )
+{
+
+	u8 Local_PinVal ;
+
+	switch(copy_u8PortID)
+     33e:	81 30       	cpi	r24, 0x01	; 1
+     340:	81 f0       	breq	.+32     	; 0x362 <DIO_voidGetBitValue+0x24>
+     342:	28 f0       	brcs	.+10     	; 0x34e <DIO_voidGetBitValue+0x10>
+     344:	82 30       	cpi	r24, 0x02	; 2
+     346:	b9 f0       	breq	.+46     	; 0x376 <DIO_voidGetBitValue+0x38>
+     348:	83 30       	cpi	r24, 0x03	; 3
+     34a:	f9 f0       	breq	.+62     	; 0x38a <DIO_voidGetBitValue+0x4c>
+     34c:	27 c0       	rjmp	.+78     	; 0x39c <DIO_voidGetBitValue+0x5e>
+	{
+
+	case PORTA_ID : Local_PinVal=GET_BIT(PINA_REG,copy_PinID)   ; break ;
+     34e:	89 b3       	in	r24, 0x19	; 25
+     350:	90 e0       	ldi	r25, 0x00	; 0
+     352:	02 c0       	rjmp	.+4      	; 0x358 <DIO_voidGetBitValue+0x1a>
+     354:	95 95       	asr	r25
+     356:	87 95       	ror	r24
+     358:	6a 95       	dec	r22
+     35a:	e2 f7       	brpl	.-8      	; 0x354 <DIO_voidGetBitValue+0x16>
+     35c:	98 2f       	mov	r25, r24
+     35e:	91 70       	andi	r25, 0x01	; 1
+     360:	1d c0       	rjmp	.+58     	; 0x39c <DIO_voidGetBitValue+0x5e>
+	case PORTB_ID : Local_PinVal=GET_BIT(PINB_REG,copy_PinID)   ; break ;
+     362:	86 b3       	in	r24, 0x16	; 22
+     364:	90 e0       	ldi	r25, 0x00	; 0
+     366:	02 c0       	rjmp	.+4      	; 0x36c <DIO_voidGetBitValue+0x2e>
+     368:	95 95       	asr	r25
+     36a:	87 95       	ror	r24
+     36c:	6a 95       	dec	r22
+     36e:	e2 f7       	brpl	.-8      	; 0x368 <DIO_voidGetBitValue+0x2a>
+     370:	98 2f       	mov	r25, r24
+     372:	91 70       	andi	r25, 0x01	; 1
+     374:	13 c0       	rjmp	.+38     	; 0x39c <DIO_voidGetBitValue+0x5e>
+
+	case PORTC_ID : Local_PinVal=GET_BIT(PINC_REG,copy_PinID)   ; break ;
+     376:	83 b3       	in	r24, 0x13	; 19
+     378:	90 e0       	ldi	r25, 0x00	; 0
+     37a:	02 c0       	rjmp	.+4      	; 0x380 <DIO_voidGetBitValue+0x42>
+     37c:	95 95       	asr	r25
+     37e:	87 95       	ror	r24
+     380:	6a 95       	dec	r22
+     382:	e2 f7       	brpl	.-8      	; 0x37c <DIO_voidGetBitValue+0x3e>
+     384:	98 2f       	mov	r25, r24
+     386:	91 70       	andi	r25, 0x01	; 1
+     388:	09 c0       	rjmp	.+18     	; 0x39c <DIO_voidGetBitValue+0x5e>
+
+	case PORTD_ID : Local_PinVal=GET_BIT(PIND_REG,copy_PinID)   ; break ;
+     38a:	80 b3       	in	r24, 0x10	; 16
+     38c:	90 e0       	ldi	r25, 0x00	; 0
+     38e:	02 c0       	rjmp	.+4      	; 0x394 <DIO_voidGetBitValue+0x56>
+     390:	95 95       	asr	r25
+     392:	87 95       	ror	r24
+     394:	6a 95       	dec	r22
+     396:	e2 f7       	brpl	.-8      	; 0x390 <DIO_voidGetBitValue+0x52>
+     398:	98 2f       	mov	r25, r24
+     39a:	91 70       	andi	r25, 0x01	; 1
+
+	}
+
+	return Local_PinVal ;
+
+}
+     39c:	89 2f       	mov	r24, r25
+     39e:	08 95       	ret
+
+000003a0 <EXT_voidInit>:
+
+
+
+
+void EXT_voidInit(u8 copy_u8EiNum,u8 copy_u8ControlSens)
+{
+     3a0:	cf 93       	push	r28
+     3a2:	c6 2f       	mov	r28, r22
+
+	switch(copy_u8EiNum)
+     3a4:	81 30       	cpi	r24, 0x01	; 1
+     3a6:	f1 f0       	breq	.+60     	; 0x3e4 <EXT_voidInit+0x44>
+     3a8:	18 f0       	brcs	.+6      	; 0x3b0 <EXT_voidInit+0x10>
+     3aa:	82 30       	cpi	r24, 0x02	; 2
+     3ac:	a9 f1       	breq	.+106    	; 0x418 <__EEPROM_REGION_LENGTH__+0x18>
+     3ae:	47 c0       	rjmp	.+142    	; 0x43e <__EEPROM_REGION_LENGTH__+0x3e>
+	{
+	case EXT0 :
+
+
+		DIO_voidSetPinDirection(PORTD_ID,PIN2,PIN_INPUT);
+     3b0:	40 e0       	ldi	r20, 0x00	; 0
+     3b2:	62 e0       	ldi	r22, 0x02	; 2
+     3b4:	83 e0       	ldi	r24, 0x03	; 3
+     3b6:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+		
+		if(copy_u8ControlSens==FALLING_EDGE)
+     3ba:	c1 11       	cpse	r28, r1
+     3bc:	07 c0       	rjmp	.+14     	; 0x3cc <EXT_voidInit+0x2c>
+		{
+
+
+			CLR_BIT(MCUCR,MCUCR_ISC00);
+     3be:	85 b7       	in	r24, 0x35	; 53
+     3c0:	8e 7f       	andi	r24, 0xFE	; 254
+     3c2:	85 bf       	out	0x35, r24	; 53
+			SET_BIT(MCUCR,MCUCR_ISC01);
+     3c4:	85 b7       	in	r24, 0x35	; 53
+     3c6:	82 60       	ori	r24, 0x02	; 2
+     3c8:	85 bf       	out	0x35, r24	; 53
+     3ca:	08 c0       	rjmp	.+16     	; 0x3dc <EXT_voidInit+0x3c>
+
+		}
+
+
+		else if(copy_u8ControlSens==RISING_EDGE)
+     3cc:	c1 30       	cpi	r28, 0x01	; 1
+     3ce:	31 f4       	brne	.+12     	; 0x3dc <EXT_voidInit+0x3c>
+		{
+			SET_BIT(MCUCR,MCUCR_ISC00);
+     3d0:	85 b7       	in	r24, 0x35	; 53
+     3d2:	81 60       	ori	r24, 0x01	; 1
+     3d4:	85 bf       	out	0x35, r24	; 53
+			SET_BIT(MCUCR,MCUCR_ISC01);
+     3d6:	85 b7       	in	r24, 0x35	; 53
+     3d8:	82 60       	ori	r24, 0x02	; 2
+     3da:	85 bf       	out	0x35, r24	; 53
+		}
+
+		SET_BIT(GICR,GICR_INT0);
+     3dc:	8b b7       	in	r24, 0x3b	; 59
+     3de:	80 64       	ori	r24, 0x40	; 64
+     3e0:	8b bf       	out	0x3b, r24	; 59
+
+
+
+		break ;
+     3e2:	2d c0       	rjmp	.+90     	; 0x43e <__EEPROM_REGION_LENGTH__+0x3e>
+
+
+	case EXT1 :
+
+		DIO_voidSetPinDirection(PORTD_ID,PIN3,PIN_INPUT);
+     3e4:	40 e0       	ldi	r20, 0x00	; 0
+     3e6:	63 e0       	ldi	r22, 0x03	; 3
+     3e8:	83 e0       	ldi	r24, 0x03	; 3
+     3ea:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+		if(copy_u8ControlSens==FALLING_EDGE)
+     3ee:	c1 11       	cpse	r28, r1
+     3f0:	07 c0       	rjmp	.+14     	; 0x400 <__EEPROM_REGION_LENGTH__>
+		{
+
+			CLR_BIT(MCUCR,MCUCR_ISC10);
+     3f2:	85 b7       	in	r24, 0x35	; 53
+     3f4:	8b 7f       	andi	r24, 0xFB	; 251
+     3f6:	85 bf       	out	0x35, r24	; 53
+			SET_BIT(MCUCR,MCUCR_ISC11);
+     3f8:	85 b7       	in	r24, 0x35	; 53
+     3fa:	88 60       	ori	r24, 0x08	; 8
+     3fc:	85 bf       	out	0x35, r24	; 53
+     3fe:	08 c0       	rjmp	.+16     	; 0x410 <__EEPROM_REGION_LENGTH__+0x10>
+
+		}
+
+		else if(copy_u8ControlSens==RISING_EDGE)
+     400:	c1 30       	cpi	r28, 0x01	; 1
+     402:	31 f4       	brne	.+12     	; 0x410 <__EEPROM_REGION_LENGTH__+0x10>
+		{
+			SET_BIT(MCUCR,MCUCR_ISC10);
+     404:	85 b7       	in	r24, 0x35	; 53
+     406:	84 60       	ori	r24, 0x04	; 4
+     408:	85 bf       	out	0x35, r24	; 53
+			SET_BIT(MCUCR,MCUCR_ISC11);
+     40a:	85 b7       	in	r24, 0x35	; 53
+     40c:	88 60       	ori	r24, 0x08	; 8
+     40e:	85 bf       	out	0x35, r24	; 53
+		}
+		SET_BIT(GICR,GICR_INT1);
+     410:	8b b7       	in	r24, 0x3b	; 59
+     412:	80 68       	ori	r24, 0x80	; 128
+     414:	8b bf       	out	0x3b, r24	; 59
+
+		break ;
+     416:	13 c0       	rjmp	.+38     	; 0x43e <__EEPROM_REGION_LENGTH__+0x3e>
+
+	case EXT2 :
+
+		DIO_voidSetPinDirection(PORTB_ID,PIN2,PIN_INPUT);
+     418:	40 e0       	ldi	r20, 0x00	; 0
+     41a:	62 e0       	ldi	r22, 0x02	; 2
+     41c:	81 e0       	ldi	r24, 0x01	; 1
+     41e:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+		if(copy_u8ControlSens==FALLING_EDGE)
+     422:	c1 11       	cpse	r28, r1
+     424:	04 c0       	rjmp	.+8      	; 0x42e <__EEPROM_REGION_LENGTH__+0x2e>
+		{
+			CLR_BIT(MCUCSR,6);
+     426:	84 b7       	in	r24, 0x34	; 52
+     428:	8f 7b       	andi	r24, 0xBF	; 191
+     42a:	84 bf       	out	0x34, r24	; 52
+     42c:	05 c0       	rjmp	.+10     	; 0x438 <__EEPROM_REGION_LENGTH__+0x38>
+		}
+
+		else if(copy_u8ControlSens==RISING_EDGE)
+     42e:	c1 30       	cpi	r28, 0x01	; 1
+     430:	19 f4       	brne	.+6      	; 0x438 <__EEPROM_REGION_LENGTH__+0x38>
+		{
+			SET_BIT(MCUCSR,6);
+     432:	84 b7       	in	r24, 0x34	; 52
+     434:	80 64       	ori	r24, 0x40	; 64
+     436:	84 bf       	out	0x34, r24	; 52
+		}
+		SET_BIT(GICR,5);
+     438:	8b b7       	in	r24, 0x3b	; 59
+     43a:	80 62       	ori	r24, 0x20	; 32
+     43c:	8b bf       	out	0x3b, r24	; 59
+
+		break ;
+
+	}
+}
+     43e:	cf 91       	pop	r28
+     440:	08 95       	ret
+
+00000442 <EXT_voidSetCallBack>:
+void EXT_voidSetCallBack(  void (*ptr_ext)(void) ,u8 copy_u8ExtNum )
+{
+
+
+
+	if(ptr_ext!=NULL)
+     442:	00 97       	sbiw	r24, 0x00	; 0
+     444:	a1 f0       	breq	.+40     	; 0x46e <EXT_voidSetCallBack+0x2c>
+	{
+		switch(copy_u8ExtNum)
+     446:	61 30       	cpi	r22, 0x01	; 1
+     448:	49 f0       	breq	.+18     	; 0x45c <EXT_voidSetCallBack+0x1a>
+     44a:	18 f0       	brcs	.+6      	; 0x452 <EXT_voidSetCallBack+0x10>
+     44c:	62 30       	cpi	r22, 0x02	; 2
+     44e:	59 f0       	breq	.+22     	; 0x466 <EXT_voidSetCallBack+0x24>
+     450:	08 95       	ret
+		{
+		case EXT0:
+			ptr_ArrCallBack[ 0 ]= ptr_ext;
+     452:	90 93 b7 00 	sts	0x00B7, r25	; 0x8000b7 <ptr_ArrCallBack+0x1>
+     456:	80 93 b6 00 	sts	0x00B6, r24	; 0x8000b6 <ptr_ArrCallBack>
+			break;
+     45a:	08 95       	ret
+		case EXT1:
+			ptr_ArrCallBack[ 1 ]= ptr_ext;
+     45c:	90 93 b9 00 	sts	0x00B9, r25	; 0x8000b9 <ptr_ArrCallBack+0x3>
+     460:	80 93 b8 00 	sts	0x00B8, r24	; 0x8000b8 <ptr_ArrCallBack+0x2>
+			break;
+     464:	08 95       	ret
+		case EXT2:
+			ptr_ArrCallBack[ 2 ]= ptr_ext;
+     466:	90 93 bb 00 	sts	0x00BB, r25	; 0x8000bb <ptr_ArrCallBack+0x5>
+     46a:	80 93 ba 00 	sts	0x00BA, r24	; 0x8000ba <ptr_ArrCallBack+0x4>
+     46e:	08 95       	ret
+
+00000470 <__vector_1>:
+
+
+
+void __vector_1 () __attribute__ ((interrupt));        //  __attribute__ ((signal))    makes it prioritize nested interrupts 0, 1, 2 
+void __vector_1 ()
+{
+     470:	78 94       	sei
+     472:	1f 92       	push	r1
+     474:	0f 92       	push	r0
+     476:	0f b6       	in	r0, 0x3f	; 63
+     478:	0f 92       	push	r0
+     47a:	11 24       	eor	r1, r1
+     47c:	2f 93       	push	r18
+     47e:	3f 93       	push	r19
+     480:	4f 93       	push	r20
+     482:	5f 93       	push	r21
+     484:	6f 93       	push	r22
+     486:	7f 93       	push	r23
+     488:	8f 93       	push	r24
+     48a:	9f 93       	push	r25
+     48c:	af 93       	push	r26
+     48e:	bf 93       	push	r27
+     490:	ef 93       	push	r30
+     492:	ff 93       	push	r31
+
+	ptr_ArrCallBack[0]();
+     494:	e0 91 b6 00 	lds	r30, 0x00B6	; 0x8000b6 <ptr_ArrCallBack>
+     498:	f0 91 b7 00 	lds	r31, 0x00B7	; 0x8000b7 <ptr_ArrCallBack+0x1>
+     49c:	09 95       	icall
+
+
+}
+     49e:	ff 91       	pop	r31
+     4a0:	ef 91       	pop	r30
+     4a2:	bf 91       	pop	r27
+     4a4:	af 91       	pop	r26
+     4a6:	9f 91       	pop	r25
+     4a8:	8f 91       	pop	r24
+     4aa:	7f 91       	pop	r23
+     4ac:	6f 91       	pop	r22
+     4ae:	5f 91       	pop	r21
+     4b0:	4f 91       	pop	r20
+     4b2:	3f 91       	pop	r19
+     4b4:	2f 91       	pop	r18
+     4b6:	0f 90       	pop	r0
+     4b8:	0f be       	out	0x3f, r0	; 63
+     4ba:	0f 90       	pop	r0
+     4bc:	1f 90       	pop	r1
+     4be:	18 95       	reti
+
+000004c0 <__vector_2>:
+
+void __vector_2 () __attribute__ ((interrupt));
+void __vector_2 ()
+{
+     4c0:	78 94       	sei
+     4c2:	1f 92       	push	r1
+     4c4:	0f 92       	push	r0
+     4c6:	0f b6       	in	r0, 0x3f	; 63
+     4c8:	0f 92       	push	r0
+     4ca:	11 24       	eor	r1, r1
+     4cc:	2f 93       	push	r18
+     4ce:	3f 93       	push	r19
+     4d0:	4f 93       	push	r20
+     4d2:	5f 93       	push	r21
+     4d4:	6f 93       	push	r22
+     4d6:	7f 93       	push	r23
+     4d8:	8f 93       	push	r24
+     4da:	9f 93       	push	r25
+     4dc:	af 93       	push	r26
+     4de:	bf 93       	push	r27
+     4e0:	ef 93       	push	r30
+     4e2:	ff 93       	push	r31
+	ptr_ArrCallBack[1]();
+     4e4:	e0 91 b8 00 	lds	r30, 0x00B8	; 0x8000b8 <ptr_ArrCallBack+0x2>
+     4e8:	f0 91 b9 00 	lds	r31, 0x00B9	; 0x8000b9 <ptr_ArrCallBack+0x3>
+     4ec:	09 95       	icall
+
+}
+     4ee:	ff 91       	pop	r31
+     4f0:	ef 91       	pop	r30
+     4f2:	bf 91       	pop	r27
+     4f4:	af 91       	pop	r26
+     4f6:	9f 91       	pop	r25
+     4f8:	8f 91       	pop	r24
+     4fa:	7f 91       	pop	r23
+     4fc:	6f 91       	pop	r22
+     4fe:	5f 91       	pop	r21
+     500:	4f 91       	pop	r20
+     502:	3f 91       	pop	r19
+     504:	2f 91       	pop	r18
+     506:	0f 90       	pop	r0
+     508:	0f be       	out	0x3f, r0	; 63
+     50a:	0f 90       	pop	r0
+     50c:	1f 90       	pop	r1
+     50e:	18 95       	reti
+
+00000510 <__vector_3>:
+
+void __vector_3 () __attribute__ ((interrupt));
+void __vector_3 ()
+{
+     510:	78 94       	sei
+     512:	1f 92       	push	r1
+     514:	0f 92       	push	r0
+     516:	0f b6       	in	r0, 0x3f	; 63
+     518:	0f 92       	push	r0
+     51a:	11 24       	eor	r1, r1
+     51c:	2f 93       	push	r18
+     51e:	3f 93       	push	r19
+     520:	4f 93       	push	r20
+     522:	5f 93       	push	r21
+     524:	6f 93       	push	r22
+     526:	7f 93       	push	r23
+     528:	8f 93       	push	r24
+     52a:	9f 93       	push	r25
+     52c:	af 93       	push	r26
+     52e:	bf 93       	push	r27
+     530:	ef 93       	push	r30
+     532:	ff 93       	push	r31
+	ptr_ArrCallBack[2]();
+     534:	e0 91 ba 00 	lds	r30, 0x00BA	; 0x8000ba <ptr_ArrCallBack+0x4>
+     538:	f0 91 bb 00 	lds	r31, 0x00BB	; 0x8000bb <ptr_ArrCallBack+0x5>
+     53c:	09 95       	icall
+
+}
+     53e:	ff 91       	pop	r31
+     540:	ef 91       	pop	r30
+     542:	bf 91       	pop	r27
+     544:	af 91       	pop	r26
+     546:	9f 91       	pop	r25
+     548:	8f 91       	pop	r24
+     54a:	7f 91       	pop	r23
+     54c:	6f 91       	pop	r22
+     54e:	5f 91       	pop	r21
+     550:	4f 91       	pop	r20
+     552:	3f 91       	pop	r19
+     554:	2f 91       	pop	r18
+     556:	0f 90       	pop	r0
+     558:	0f be       	out	0x3f, r0	; 63
+     55a:	0f 90       	pop	r0
+     55c:	1f 90       	pop	r1
+     55e:	18 95       	reti
+
+00000560 <GIE_Enable>:
+#include "STD_TYPES.h"
+
+
+void GIE_Enable(void)
+{
+	SET_BIT(GIE_REG, 7);
+     560:	8f b7       	in	r24, 0x3f	; 63
+     562:	80 68       	ori	r24, 0x80	; 128
+     564:	8f bf       	out	0x3f, r24	; 63
+     566:	08 95       	ret
+
+00000568 <Enable_Pulse>:
+	
+	
+	 void HLCD_voidReturnHome(void)
+	 {
+		 /*send Return home instruction*/
+		 Lcd_SendCmd(_LCD_RETURN_HOME);
+     568:	41 e0       	ldi	r20, 0x01	; 1
+     56a:	61 e0       	ldi	r22, 0x01	; 1
+     56c:	82 e0       	ldi	r24, 0x02	; 2
+     56e:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     572:	00 00       	nop
+     574:	40 e0       	ldi	r20, 0x00	; 0
+     576:	61 e0       	ldi	r22, 0x01	; 1
+     578:	82 e0       	ldi	r24, 0x02	; 2
+     57a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     57e:	83 ef       	ldi	r24, 0xF3	; 243
+     580:	91 e0       	ldi	r25, 0x01	; 1
+     582:	01 97       	sbiw	r24, 0x01	; 1
+     584:	f1 f7       	brne	.-4      	; 0x582 <Enable_Pulse+0x1a>
+     586:	00 c0       	rjmp	.+0      	; 0x588 <Enable_Pulse+0x20>
+     588:	00 00       	nop
+     58a:	08 95       	ret
+
+0000058c <Lcd_SendCmd>:
+     58c:	cf 93       	push	r28
+     58e:	c8 2f       	mov	r28, r24
+     590:	40 e0       	ldi	r20, 0x00	; 0
+     592:	60 e0       	ldi	r22, 0x00	; 0
+     594:	82 e0       	ldi	r24, 0x02	; 2
+     596:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     59a:	4c 2f       	mov	r20, r28
+     59c:	44 1f       	adc	r20, r20
+     59e:	44 27       	eor	r20, r20
+     5a0:	44 1f       	adc	r20, r20
+     5a2:	65 e0       	ldi	r22, 0x05	; 5
+     5a4:	82 e0       	ldi	r24, 0x02	; 2
+     5a6:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     5aa:	c6 fb       	bst	r28, 6
+     5ac:	44 27       	eor	r20, r20
+     5ae:	40 f9       	bld	r20, 0
+     5b0:	64 e0       	ldi	r22, 0x04	; 4
+     5b2:	82 e0       	ldi	r24, 0x02	; 2
+     5b4:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     5b8:	c5 fb       	bst	r28, 5
+     5ba:	44 27       	eor	r20, r20
+     5bc:	40 f9       	bld	r20, 0
+     5be:	63 e0       	ldi	r22, 0x03	; 3
+     5c0:	82 e0       	ldi	r24, 0x02	; 2
+     5c2:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     5c6:	c4 fb       	bst	r28, 4
+     5c8:	44 27       	eor	r20, r20
+     5ca:	40 f9       	bld	r20, 0
+     5cc:	62 e0       	ldi	r22, 0x02	; 2
+     5ce:	82 e0       	ldi	r24, 0x02	; 2
+     5d0:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     5d4:	0e 94 b4 02 	call	0x568	; 0x568 <Enable_Pulse>
+     5d8:	c3 fb       	bst	r28, 3
+     5da:	44 27       	eor	r20, r20
+     5dc:	40 f9       	bld	r20, 0
+     5de:	65 e0       	ldi	r22, 0x05	; 5
+     5e0:	82 e0       	ldi	r24, 0x02	; 2
+     5e2:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     5e6:	c2 fb       	bst	r28, 2
+     5e8:	44 27       	eor	r20, r20
+     5ea:	40 f9       	bld	r20, 0
+     5ec:	64 e0       	ldi	r22, 0x04	; 4
+     5ee:	82 e0       	ldi	r24, 0x02	; 2
+     5f0:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     5f4:	c1 fb       	bst	r28, 1
+     5f6:	44 27       	eor	r20, r20
+     5f8:	40 f9       	bld	r20, 0
+     5fa:	63 e0       	ldi	r22, 0x03	; 3
+     5fc:	82 e0       	ldi	r24, 0x02	; 2
+     5fe:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     602:	4c 2f       	mov	r20, r28
+     604:	41 70       	andi	r20, 0x01	; 1
+     606:	62 e0       	ldi	r22, 0x02	; 2
+     608:	82 e0       	ldi	r24, 0x02	; 2
+     60a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     60e:	0e 94 b4 02 	call	0x568	; 0x568 <Enable_Pulse>
+     612:	cf 91       	pop	r28
+     614:	08 95       	ret
+
+00000616 <LCD_voidSenddata>:
+     616:	cf 93       	push	r28
+     618:	c8 2f       	mov	r28, r24
+     61a:	41 e0       	ldi	r20, 0x01	; 1
+     61c:	60 e0       	ldi	r22, 0x00	; 0
+     61e:	82 e0       	ldi	r24, 0x02	; 2
+     620:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     624:	c4 fb       	bst	r28, 4
+     626:	44 27       	eor	r20, r20
+     628:	40 f9       	bld	r20, 0
+     62a:	62 e0       	ldi	r22, 0x02	; 2
+     62c:	82 e0       	ldi	r24, 0x02	; 2
+     62e:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     632:	c5 fb       	bst	r28, 5
+     634:	44 27       	eor	r20, r20
+     636:	40 f9       	bld	r20, 0
+     638:	63 e0       	ldi	r22, 0x03	; 3
+     63a:	82 e0       	ldi	r24, 0x02	; 2
+     63c:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     640:	c6 fb       	bst	r28, 6
+     642:	44 27       	eor	r20, r20
+     644:	40 f9       	bld	r20, 0
+     646:	64 e0       	ldi	r22, 0x04	; 4
+     648:	82 e0       	ldi	r24, 0x02	; 2
+     64a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     64e:	4c 2f       	mov	r20, r28
+     650:	44 1f       	adc	r20, r20
+     652:	44 27       	eor	r20, r20
+     654:	44 1f       	adc	r20, r20
+     656:	65 e0       	ldi	r22, 0x05	; 5
+     658:	82 e0       	ldi	r24, 0x02	; 2
+     65a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     65e:	0e 94 b4 02 	call	0x568	; 0x568 <Enable_Pulse>
+     662:	4c 2f       	mov	r20, r28
+     664:	41 70       	andi	r20, 0x01	; 1
+     666:	62 e0       	ldi	r22, 0x02	; 2
+     668:	82 e0       	ldi	r24, 0x02	; 2
+     66a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     66e:	c1 fb       	bst	r28, 1
+     670:	44 27       	eor	r20, r20
+     672:	40 f9       	bld	r20, 0
+     674:	63 e0       	ldi	r22, 0x03	; 3
+     676:	82 e0       	ldi	r24, 0x02	; 2
+     678:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     67c:	c2 fb       	bst	r28, 2
+     67e:	44 27       	eor	r20, r20
+     680:	40 f9       	bld	r20, 0
+     682:	64 e0       	ldi	r22, 0x04	; 4
+     684:	82 e0       	ldi	r24, 0x02	; 2
+     686:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     68a:	c3 fb       	bst	r28, 3
+     68c:	44 27       	eor	r20, r20
+     68e:	40 f9       	bld	r20, 0
+     690:	65 e0       	ldi	r22, 0x05	; 5
+     692:	82 e0       	ldi	r24, 0x02	; 2
+     694:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     698:	0e 94 b4 02 	call	0x568	; 0x568 <Enable_Pulse>
+     69c:	cf 91       	pop	r28
+     69e:	08 95       	ret
+
+000006a0 <Lcd_Goto_Row_Column>:
+     6a0:	81 30       	cpi	r24, 0x01	; 1
+     6a2:	59 f0       	breq	.+22     	; 0x6ba <Lcd_Goto_Row_Column+0x1a>
+     6a4:	28 f0       	brcs	.+10     	; 0x6b0 <Lcd_Goto_Row_Column+0x10>
+     6a6:	82 30       	cpi	r24, 0x02	; 2
+     6a8:	69 f0       	breq	.+26     	; 0x6c4 <Lcd_Goto_Row_Column+0x24>
+     6aa:	83 30       	cpi	r24, 0x03	; 3
+     6ac:	81 f0       	breq	.+32     	; 0x6ce <Lcd_Goto_Row_Column+0x2e>
+     6ae:	08 95       	ret
+     6b0:	80 e8       	ldi	r24, 0x80	; 128
+     6b2:	86 0f       	add	r24, r22
+     6b4:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     6b8:	08 95       	ret
+     6ba:	80 ec       	ldi	r24, 0xC0	; 192
+     6bc:	86 0f       	add	r24, r22
+     6be:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     6c2:	08 95       	ret
+     6c4:	84 e9       	ldi	r24, 0x94	; 148
+     6c6:	86 0f       	add	r24, r22
+     6c8:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     6cc:	08 95       	ret
+     6ce:	84 ed       	ldi	r24, 0xD4	; 212
+     6d0:	86 0f       	add	r24, r22
+     6d2:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     6d6:	08 95       	ret
+
+000006d8 <LCD_voidInit>:
+     6d8:	41 e0       	ldi	r20, 0x01	; 1
+     6da:	60 e0       	ldi	r22, 0x00	; 0
+     6dc:	82 e0       	ldi	r24, 0x02	; 2
+     6de:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     6e2:	41 e0       	ldi	r20, 0x01	; 1
+     6e4:	61 e0       	ldi	r22, 0x01	; 1
+     6e6:	82 e0       	ldi	r24, 0x02	; 2
+     6e8:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     6ec:	41 e0       	ldi	r20, 0x01	; 1
+     6ee:	62 e0       	ldi	r22, 0x02	; 2
+     6f0:	82 e0       	ldi	r24, 0x02	; 2
+     6f2:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     6f6:	41 e0       	ldi	r20, 0x01	; 1
+     6f8:	63 e0       	ldi	r22, 0x03	; 3
+     6fa:	82 e0       	ldi	r24, 0x02	; 2
+     6fc:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     700:	41 e0       	ldi	r20, 0x01	; 1
+     702:	64 e0       	ldi	r22, 0x04	; 4
+     704:	82 e0       	ldi	r24, 0x02	; 2
+     706:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     70a:	41 e0       	ldi	r20, 0x01	; 1
+     70c:	65 e0       	ldi	r22, 0x05	; 5
+     70e:	82 e0       	ldi	r24, 0x02	; 2
+     710:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     714:	85 ea       	ldi	r24, 0xA5	; 165
+     716:	9e e0       	ldi	r25, 0x0E	; 14
+     718:	01 97       	sbiw	r24, 0x01	; 1
+     71a:	f1 f7       	brne	.-4      	; 0x718 <LCD_voidInit+0x40>
+     71c:	00 c0       	rjmp	.+0      	; 0x71e <LCD_voidInit+0x46>
+     71e:	00 00       	nop
+     720:	83 e0       	ldi	r24, 0x03	; 3
+     722:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     726:	81 ee       	ldi	r24, 0xE1	; 225
+     728:	94 e0       	ldi	r25, 0x04	; 4
+     72a:	01 97       	sbiw	r24, 0x01	; 1
+     72c:	f1 f7       	brne	.-4      	; 0x72a <LCD_voidInit+0x52>
+     72e:	00 c0       	rjmp	.+0      	; 0x730 <LCD_voidInit+0x58>
+     730:	00 00       	nop
+     732:	83 e0       	ldi	r24, 0x03	; 3
+     734:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     738:	91 e2       	ldi	r25, 0x21	; 33
+     73a:	9a 95       	dec	r25
+     73c:	f1 f7       	brne	.-4      	; 0x73a <LCD_voidInit+0x62>
+     73e:	00 00       	nop
+     740:	83 e0       	ldi	r24, 0x03	; 3
+     742:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     746:	82 e0       	ldi	r24, 0x02	; 2
+     748:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     74c:	88 e2       	ldi	r24, 0x28	; 40
+     74e:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     752:	8c e0       	ldi	r24, 0x0C	; 12
+     754:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     758:	60 e0       	ldi	r22, 0x00	; 0
+     75a:	80 e0       	ldi	r24, 0x00	; 0
+     75c:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+     760:	81 e0       	ldi	r24, 0x01	; 1
+     762:	0e 94 c6 02 	call	0x58c	; 0x58c <Lcd_SendCmd>
+     766:	89 e6       	ldi	r24, 0x69	; 105
+     768:	98 e1       	ldi	r25, 0x18	; 24
+     76a:	01 97       	sbiw	r24, 0x01	; 1
+     76c:	f1 f7       	brne	.-4      	; 0x76a <LCD_voidInit+0x92>
+     76e:	00 c0       	rjmp	.+0      	; 0x770 <LCD_voidInit+0x98>
+     770:	00 00       	nop
+     772:	08 95       	ret
+
+00000774 <Lcd_DisplayChr>:
+     774:	0e 94 0b 03 	call	0x616	; 0x616 <LCD_voidSenddata>
+     778:	08 95       	ret
+
+0000077a <Lcd_DisplayStr>:
+     77a:	cf 93       	push	r28
+     77c:	df 93       	push	r29
+     77e:	ec 01       	movw	r28, r24
+     780:	03 c0       	rjmp	.+6      	; 0x788 <Lcd_DisplayStr+0xe>
+     782:	0e 94 ba 03 	call	0x774	; 0x774 <Lcd_DisplayChr>
+     786:	21 96       	adiw	r28, 0x01	; 1
+     788:	88 81       	ld	r24, Y
+     78a:	81 11       	cpse	r24, r1
+     78c:	fa cf       	rjmp	.-12     	; 0x782 <Lcd_DisplayStr+0x8>
+     78e:	df 91       	pop	r29
+     790:	cf 91       	pop	r28
+     792:	08 95       	ret
+
+00000794 <Lcd_Displaynum>:
+	 
+	 
+	 
+	 
+	 void Lcd_Displaynum(u16 number)
+	 {
+     794:	0f 93       	push	r16
+     796:	1f 93       	push	r17
+     798:	cf 93       	push	r28
+     79a:	df 93       	push	r29
+     79c:	cd b7       	in	r28, 0x3d	; 61
+     79e:	de b7       	in	r29, 0x3e	; 62
+     7a0:	27 97       	sbiw	r28, 0x07	; 7
+     7a2:	0f b6       	in	r0, 0x3f	; 63
+     7a4:	f8 94       	cli
+     7a6:	de bf       	out	0x3e, r29	; 62
+     7a8:	0f be       	out	0x3f, r0	; 63
+     7aa:	cd bf       	out	0x3d, r28	; 61
+		 char str[7];
+		 sprintf(str, "%d", number);
+     7ac:	9f 93       	push	r25
+     7ae:	8f 93       	push	r24
+     7b0:	80 e6       	ldi	r24, 0x60	; 96
+     7b2:	90 e0       	ldi	r25, 0x00	; 0
+     7b4:	9f 93       	push	r25
+     7b6:	8f 93       	push	r24
+     7b8:	8e 01       	movw	r16, r28
+     7ba:	0f 5f       	subi	r16, 0xFF	; 255
+     7bc:	1f 4f       	sbci	r17, 0xFF	; 255
+     7be:	1f 93       	push	r17
+     7c0:	0f 93       	push	r16
+     7c2:	0e 94 f0 06 	call	0xde0	; 0xde0 <sprintf>
+		 Lcd_DisplayStr(str);
+     7c6:	c8 01       	movw	r24, r16
+     7c8:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+		// Lcd_DisplayChr(number%10000%1000%100/10);
+		// Lcd_DisplayChr(number%10000%1000%100%10);
+		 
+		 
+		 
+     7cc:	0f 90       	pop	r0
+     7ce:	0f 90       	pop	r0
+     7d0:	0f 90       	pop	r0
+     7d2:	0f 90       	pop	r0
+     7d4:	0f 90       	pop	r0
+     7d6:	0f 90       	pop	r0
+     7d8:	27 96       	adiw	r28, 0x07	; 7
+     7da:	0f b6       	in	r0, 0x3f	; 63
+     7dc:	f8 94       	cli
+     7de:	de bf       	out	0x3e, r29	; 62
+     7e0:	0f be       	out	0x3f, r0	; 63
+     7e2:	cd bf       	out	0x3d, r28	; 61
+     7e4:	df 91       	pop	r29
+     7e6:	cf 91       	pop	r28
+     7e8:	1f 91       	pop	r17
+     7ea:	0f 91       	pop	r16
+     7ec:	08 95       	ret
+
+000007ee <LED_INIT>:
+#include "LED_Private.h"
+
+
+void LED_INIT(u8 Copy_u8PortID,u8 Copy_u8PinID)
+{
+	DIO_voidSetPinDirection(Copy_u8PortID, Copy_u8PinID, PIN_OUTPUT);
+     7ee:	41 e0       	ldi	r20, 0x01	; 1
+     7f0:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+     7f4:	08 95       	ret
+
+000007f6 <LED_ON>:
+}
+
+void LED_ON (u8 Copy_u8PortID,u8 Copy_u8PinID)
+{
+	DIO_voidSetPinValue(Copy_u8PortID, Copy_u8PinID, PIN_HIGH);
+     7f6:	41 e0       	ldi	r20, 0x01	; 1
+     7f8:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     7fc:	08 95       	ret
+
+000007fe <LED_OFF>:
+}
+
+void LED_OFF (u8 Copy_u8PortID,u8 Copy_u8PinID)
+{
+	DIO_voidSetPinValue(Copy_u8PortID, Copy_u8PinID, PIN_LOW);
+     7fe:	40 e0       	ldi	r20, 0x00	; 0
+     800:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     804:	08 95       	ret
+
+00000806 <FIRE_OR_GAS>:
+
+/********************** Functions Implementations ***********************/
+
+void FIRE_OR_GAS(void) 
+{
+	LED_ON(PORTD_ID, PIN3);  // RED ON  D3
+     806:	63 e0       	ldi	r22, 0x03	; 3
+     808:	83 e0       	ldi	r24, 0x03	; 3
+     80a:	0e 94 fb 03 	call	0x7f6	; 0x7f6 <LED_ON>
+	LED_ON(PORTD_ID, PIN4);  // Buzzer ON  D4
+     80e:	64 e0       	ldi	r22, 0x04	; 4
+     810:	83 e0       	ldi	r24, 0x03	; 3
+     812:	0e 94 fb 03 	call	0x7f6	; 0x7f6 <LED_ON>
+	LED_OFF(PORTD_ID, PIN5);  // Green OFF  D5
+     816:	65 e0       	ldi	r22, 0x05	; 5
+     818:	83 e0       	ldi	r24, 0x03	; 3
+     81a:	0e 94 ff 03 	call	0x7fe	; 0x7fe <LED_OFF>
+	
+	/*  wait until the alarm signal is gone */
+	while (DIO_voidGetBitValue(PORTD_ID, PIN2))
+     81e:	22 c0       	rjmp	.+68     	; 0x864 <__stack+0x5>
+	{
+		Lcd_Goto_Row_Column(0, 3);
+     820:	63 e0       	ldi	r22, 0x03	; 3
+     822:	80 e0       	ldi	r24, 0x00	; 0
+     824:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+		Lcd_DisplayStr("WARNING");
+     828:	83 e6       	ldi	r24, 0x63	; 99
+     82a:	90 e0       	ldi	r25, 0x00	; 0
+     82c:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+     830:	2f eb       	ldi	r18, 0xBF	; 191
+     832:	86 eb       	ldi	r24, 0xB6	; 182
+     834:	96 e0       	ldi	r25, 0x06	; 6
+     836:	21 50       	subi	r18, 0x01	; 1
+     838:	80 40       	sbci	r24, 0x00	; 0
+     83a:	90 40       	sbci	r25, 0x00	; 0
+     83c:	e1 f7       	brne	.-8      	; 0x836 <FIRE_OR_GAS+0x30>
+     83e:	00 c0       	rjmp	.+0      	; 0x840 <FIRE_OR_GAS+0x3a>
+     840:	00 00       	nop
+		_delay_ms(275);
+		
+		Lcd_Goto_Row_Column(0, 3);
+     842:	63 e0       	ldi	r22, 0x03	; 3
+     844:	80 e0       	ldi	r24, 0x00	; 0
+     846:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+		Lcd_DisplayStr("       ");
+     84a:	8f e9       	ldi	r24, 0x9F	; 159
+     84c:	90 e0       	ldi	r25, 0x00	; 0
+     84e:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+     852:	2f eb       	ldi	r18, 0xBF	; 191
+     854:	8a ed       	ldi	r24, 0xDA	; 218
+     856:	90 e0       	ldi	r25, 0x00	; 0
+     858:	21 50       	subi	r18, 0x01	; 1
+     85a:	80 40       	sbci	r24, 0x00	; 0
+     85c:	90 40       	sbci	r25, 0x00	; 0
+     85e:	e1 f7       	brne	.-8      	; 0x858 <FIRE_OR_GAS+0x52>
+     860:	00 c0       	rjmp	.+0      	; 0x862 <__stack+0x3>
+     862:	00 00       	nop
+	LED_ON(PORTD_ID, PIN3);  // RED ON  D3
+	LED_ON(PORTD_ID, PIN4);  // Buzzer ON  D4
+	LED_OFF(PORTD_ID, PIN5);  // Green OFF  D5
+	
+	/*  wait until the alarm signal is gone */
+	while (DIO_voidGetBitValue(PORTD_ID, PIN2))
+     864:	62 e0       	ldi	r22, 0x02	; 2
+     866:	83 e0       	ldi	r24, 0x03	; 3
+     868:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     86c:	81 11       	cpse	r24, r1
+     86e:	d8 cf       	rjmp	.-80     	; 0x820 <FIRE_OR_GAS+0x1a>
+     870:	8f e1       	ldi	r24, 0x1F	; 31
+     872:	9e e4       	ldi	r25, 0x4E	; 78
+     874:	01 97       	sbiw	r24, 0x01	; 1
+     876:	f1 f7       	brne	.-4      	; 0x874 <__stack+0x15>
+     878:	00 c0       	rjmp	.+0      	; 0x87a <__stack+0x1b>
+     87a:	00 00       	nop
+		_delay_ms(35);
+	}
+	_delay_ms(10);           // small delay for debouncing
+	
+	/*  Return to normal state  */
+	LED_OFF(PORTD_ID, PIN3);   // RED OFF
+     87c:	63 e0       	ldi	r22, 0x03	; 3
+     87e:	83 e0       	ldi	r24, 0x03	; 3
+     880:	0e 94 ff 03 	call	0x7fe	; 0x7fe <LED_OFF>
+	LED_OFF(PORTD_ID, PIN4);   // Buzzer OFF
+     884:	64 e0       	ldi	r22, 0x04	; 4
+     886:	83 e0       	ldi	r24, 0x03	; 3
+     888:	0e 94 ff 03 	call	0x7fe	; 0x7fe <LED_OFF>
+	LED_ON(PORTD_ID, PIN5);    // Green ON
+     88c:	65 e0       	ldi	r22, 0x05	; 5
+     88e:	83 e0       	ldi	r24, 0x03	; 3
+     890:	0e 94 fb 03 	call	0x7f6	; 0x7f6 <LED_ON>
+     894:	08 95       	ret
+
+00000896 <main>:
+
+//***************************************************************************************************************
+
+int main(void)
+{
+	LCD_voidInit(); 
+     896:	0e 94 6c 03 	call	0x6d8	; 0x6d8 <LCD_voidInit>
+	ADC_INIT();
+     89a:	0e 94 49 00 	call	0x92	; 0x92 <ADC_INIT>
+	
+	USART_Init(9600);
+     89e:	80 e8       	ldi	r24, 0x80	; 128
+     8a0:	95 e2       	ldi	r25, 0x25	; 37
+     8a2:	0e 94 85 06 	call	0xd0a	; 0xd0a <USART_Init>
+	USART_Transmit('K');   // Transmit Line as an indicator for the functionality of the connection
+     8a6:	8b e4       	ldi	r24, 0x4B	; 75
+     8a8:	0e 94 b2 06 	call	0xd64	; 0xd64 <USART_Transmit>
+	
+	/******************  ALARM SYSTEM  *******************/
+	EXT_voidSetCallBack(FIRE_OR_GAS, EXT0);
+     8ac:	60 e0       	ldi	r22, 0x00	; 0
+     8ae:	83 e0       	ldi	r24, 0x03	; 3
+     8b0:	94 e0       	ldi	r25, 0x04	; 4
+     8b2:	0e 94 21 02 	call	0x442	; 0x442 <EXT_voidSetCallBack>
+	EXT_voidInit(EXT0, RISING_EDGE);
+     8b6:	61 e0       	ldi	r22, 0x01	; 1
+     8b8:	80 e0       	ldi	r24, 0x00	; 0
+     8ba:	0e 94 d0 01 	call	0x3a0	; 0x3a0 <EXT_voidInit>
+	GIE_Enable();
+     8be:	0e 94 b0 02 	call	0x560	; 0x560 <GIE_Enable>
+	
+	LED_INIT(PORTD_ID, PIN3);  // RED LED
+     8c2:	63 e0       	ldi	r22, 0x03	; 3
+     8c4:	83 e0       	ldi	r24, 0x03	; 3
+     8c6:	0e 94 f7 03 	call	0x7ee	; 0x7ee <LED_INIT>
+	LED_INIT(PORTD_ID, PIN4);  // Buzzer
+     8ca:	64 e0       	ldi	r22, 0x04	; 4
+     8cc:	83 e0       	ldi	r24, 0x03	; 3
+     8ce:	0e 94 f7 03 	call	0x7ee	; 0x7ee <LED_INIT>
+	LED_INIT(PORTD_ID, PIN5);  // Green LED (normal case)
+     8d2:	65 e0       	ldi	r22, 0x05	; 5
+     8d4:	83 e0       	ldi	r24, 0x03	; 3
+     8d6:	0e 94 f7 03 	call	0x7ee	; 0x7ee <LED_INIT>
+	
+	DIO_voidSetPinDirection(PORTD_ID, PIN6, PIN_INPUT);  // Rain Sensor Pin
+     8da:	40 e0       	ldi	r20, 0x00	; 0
+     8dc:	66 e0       	ldi	r22, 0x06	; 6
+     8de:	83 e0       	ldi	r24, 0x03	; 3
+     8e0:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+
+	
+	u16 adcValue;              //0 -> 1023
+	u16 temperature;
+	
+	Lcd_Goto_Row_Column(1, 0);
+     8e4:	60 e0       	ldi	r22, 0x00	; 0
+     8e6:	81 e0       	ldi	r24, 0x01	; 1
+     8e8:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+	Lcd_DisplayStr("Temp =   C");
+     8ec:	8b e6       	ldi	r24, 0x6B	; 107
+     8ee:	90 e0       	ldi	r25, 0x00	; 0
+     8f0:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+	
+	DIO_voidSetPortDirection(PORTB_ID, ALL_PORT_OUTPUT);
+     8f4:	6f ef       	ldi	r22, 0xFF	; 255
+     8f6:	81 e0       	ldi	r24, 0x01	; 1
+     8f8:	0e 94 a9 00 	call	0x152	; 0x152 <DIO_voidSetPortDirection>
+	
+	/********  AC LAMP CONTROL ************/
+	
+	u32 LDR_Digital_Value;
+	 
+	DIO_voidSetPinDirection(PORTA_ID, PIN2, PIN_OUTPUT);  // LAMP Control Pin A2
+     8fc:	41 e0       	ldi	r20, 0x01	; 1
+     8fe:	62 e0       	ldi	r22, 0x02	; 2
+     900:	80 e0       	ldi	r24, 0x00	; 0
+     902:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+	DIO_voidSetPinDirection(PORTA_ID, PIN3, PIN_INPUT);   // Automatic Control Select Pin A3 
+     906:	40 e0       	ldi	r20, 0x00	; 0
+     908:	63 e0       	ldi	r22, 0x03	; 3
+     90a:	80 e0       	ldi	r24, 0x00	; 0
+     90c:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+	DIO_voidSetPinDirection(PORTA_ID, PIN4, PIN_INPUT);   // Manual Control Select Pin A4
+     910:	40 e0       	ldi	r20, 0x00	; 0
+     912:	64 e0       	ldi	r22, 0x04	; 4
+     914:	80 e0       	ldi	r24, 0x00	; 0
+     916:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+	DIO_voidSetPinDirection(PORTA_ID, PIN5, PIN_INPUT);   // Wireless Control Select Pin A5
+     91a:	40 e0       	ldi	r20, 0x00	; 0
+     91c:	65 e0       	ldi	r22, 0x05	; 5
+     91e:	80 e0       	ldi	r24, 0x00	; 0
+     920:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+	DIO_voidSetPinDirection(PORTA_ID, PIN6, PIN_INPUT);   // Manual switch Pin A6
+     924:	40 e0       	ldi	r20, 0x00	; 0
+     926:	66 e0       	ldi	r22, 0x06	; 6
+     928:	80 e0       	ldi	r24, 0x00	; 0
+     92a:	0e 94 b9 00 	call	0x172	; 0x172 <DIO_voidSetPinDirection>
+	  
+	Lcd_Goto_Row_Column(3, 0);
+     92e:	60 e0       	ldi	r22, 0x00	; 0
+     930:	83 e0       	ldi	r24, 0x03	; 3
+     932:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+	Lcd_DisplayStr("Time: ");
+     936:	86 e7       	ldi	r24, 0x76	; 118
+     938:	90 e0       	ldi	r25, 0x00	; 0
+     93a:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+	
+	
+	while (1)
+	{
+	/***************** ALARM SYSTEM  ******************/
+		LED_ON(PORTD_ID, PIN5);  // Green ON (Alarm normal case)
+     93e:	65 e0       	ldi	r22, 0x05	; 5
+     940:	83 e0       	ldi	r24, 0x03	; 3
+     942:	0e 94 fb 03 	call	0x7f6	; 0x7f6 <LED_ON>
+		
+		if (DIO_voidGetBitValue(PORTD_ID, PIN6))      // if it is raining
+     946:	66 e0       	ldi	r22, 0x06	; 6
+     948:	83 e0       	ldi	r24, 0x03	; 3
+     94a:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     94e:	88 23       	and	r24, r24
+     950:	91 f0       	breq	.+36     	; 0x976 <main+0xe0>
+		{
+			Lcd_Goto_Row_Column(2, 0);
+     952:	60 e0       	ldi	r22, 0x00	; 0
+     954:	82 e0       	ldi	r24, 0x02	; 2
+     956:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+			Lcd_DisplayStr("It's raining outside");
+     95a:	8d e7       	ldi	r24, 0x7D	; 125
+     95c:	90 e0       	ldi	r25, 0x00	; 0
+     95e:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+     962:	2f ef       	ldi	r18, 0xFF	; 255
+     964:	80 e7       	ldi	r24, 0x70	; 112
+     966:	92 e0       	ldi	r25, 0x02	; 2
+     968:	21 50       	subi	r18, 0x01	; 1
+     96a:	80 40       	sbci	r24, 0x00	; 0
+     96c:	90 40       	sbci	r25, 0x00	; 0
+     96e:	e1 f7       	brne	.-8      	; 0x968 <main+0xd2>
+     970:	00 c0       	rjmp	.+0      	; 0x972 <main+0xdc>
+     972:	00 00       	nop
+     974:	08 c0       	rjmp	.+16     	; 0x986 <main+0xf0>
+			_delay_ms(100);   // to prevent the LCD from flickering
+		}
+		else
+		{
+			Lcd_Goto_Row_Column(2, 0);
+     976:	60 e0       	ldi	r22, 0x00	; 0
+     978:	82 e0       	ldi	r24, 0x02	; 2
+     97a:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+			Lcd_DisplayStr("                    ");  // to erase the raining alarm
+     97e:	82 e9       	ldi	r24, 0x92	; 146
+     980:	90 e0       	ldi	r25, 0x00	; 0
+     982:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+		}
+		
+	/***********************  GRADUAL FAN   *******************************/
+		
+		ADC_CHANNEL_SELECT(ADC_CHANNEL0);
+     986:	80 e0       	ldi	r24, 0x00	; 0
+     988:	0e 94 68 00 	call	0xd0	; 0xd0 <ADC_CHANNEL_SELECT>
+		adcValue = ADC_Read_value(ADC_CHANNEL0);  // LM35 A0
+     98c:	80 e0       	ldi	r24, 0x00	; 0
+     98e:	0e 94 73 00 	call	0xe6	; 0xe6 <ADC_Read_value>
+
+		temperature = (u16)(((u32)adcValue * 500UL + 512UL) / 1024UL);		
+     992:	9c 01       	movw	r18, r24
+     994:	a4 ef       	ldi	r26, 0xF4	; 244
+     996:	b1 e0       	ldi	r27, 0x01	; 1
+     998:	0e 94 e1 06 	call	0xdc2	; 0xdc2 <__umulhisi3>
+     99c:	6b 01       	movw	r12, r22
+     99e:	7c 01       	movw	r14, r24
+     9a0:	22 e0       	ldi	r18, 0x02	; 2
+     9a2:	d2 0e       	add	r13, r18
+     9a4:	e1 1c       	adc	r14, r1
+     9a6:	f1 1c       	adc	r15, r1
+     9a8:	0b 2e       	mov	r0, r27
+     9aa:	ba e0       	ldi	r27, 0x0A	; 10
+     9ac:	f6 94       	lsr	r15
+     9ae:	e7 94       	ror	r14
+     9b0:	d7 94       	ror	r13
+     9b2:	c7 94       	ror	r12
+     9b4:	ba 95       	dec	r27
+     9b6:	d1 f7       	brne	.-12     	; 0x9ac <main+0x116>
+     9b8:	b0 2d       	mov	r27, r0
+     9ba:	e6 01       	movw	r28, r12
+		Lcd_Goto_Row_Column(1, 7);
+     9bc:	67 e0       	ldi	r22, 0x07	; 7
+     9be:	81 e0       	ldi	r24, 0x01	; 1
+     9c0:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+		Lcd_Displaynum(temperature);
+     9c4:	c6 01       	movw	r24, r12
+     9c6:	0e 94 ca 03 	call	0x794	; 0x794 <Lcd_Displaynum>
+     9ca:	8f e7       	ldi	r24, 0x7F	; 127
+     9cc:	99 ea       	ldi	r25, 0xA9	; 169
+     9ce:	23 e0       	ldi	r18, 0x03	; 3
+     9d0:	81 50       	subi	r24, 0x01	; 1
+     9d2:	90 40       	sbci	r25, 0x00	; 0
+     9d4:	20 40       	sbci	r18, 0x00	; 0
+     9d6:	e1 f7       	brne	.-8      	; 0x9d0 <main+0x13a>
+     9d8:	00 c0       	rjmp	.+0      	; 0x9da <main+0x144>
+     9da:	00 00       	nop
+		_delay_ms(150);
+
+		if (temperature < 30)
+     9dc:	6e 97       	sbiw	r28, 0x1e	; 30
+     9de:	48 f5       	brcc	.+82     	; 0xa32 <main+0x19c>
+		{
+			DIO_voidSetPinValue(PORTB_ID,PIN0,PIN_LOW);
+     9e0:	40 e0       	ldi	r20, 0x00	; 0
+     9e2:	60 e0       	ldi	r22, 0x00	; 0
+     9e4:	81 e0       	ldi	r24, 0x01	; 1
+     9e6:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN1,PIN_LOW);
+     9ea:	40 e0       	ldi	r20, 0x00	; 0
+     9ec:	61 e0       	ldi	r22, 0x01	; 1
+     9ee:	81 e0       	ldi	r24, 0x01	; 1
+     9f0:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN2,PIN_LOW);
+     9f4:	40 e0       	ldi	r20, 0x00	; 0
+     9f6:	62 e0       	ldi	r22, 0x02	; 2
+     9f8:	81 e0       	ldi	r24, 0x01	; 1
+     9fa:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN3,PIN_LOW);
+     9fe:	40 e0       	ldi	r20, 0x00	; 0
+     a00:	63 e0       	ldi	r22, 0x03	; 3
+     a02:	81 e0       	ldi	r24, 0x01	; 1
+     a04:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN4,PIN_LOW);
+     a08:	40 e0       	ldi	r20, 0x00	; 0
+     a0a:	64 e0       	ldi	r22, 0x04	; 4
+     a0c:	81 e0       	ldi	r24, 0x01	; 1
+     a0e:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN5,PIN_LOW);
+     a12:	40 e0       	ldi	r20, 0x00	; 0
+     a14:	65 e0       	ldi	r22, 0x05	; 5
+     a16:	81 e0       	ldi	r24, 0x01	; 1
+     a18:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN6,PIN_LOW);   // 0b 00000000
+     a1c:	40 e0       	ldi	r20, 0x00	; 0
+     a1e:	66 e0       	ldi	r22, 0x06	; 6
+     a20:	81 e0       	ldi	r24, 0x01	; 1
+     a22:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN7,PIN_LOW);
+     a26:	40 e0       	ldi	r20, 0x00	; 0
+     a28:	67 e0       	ldi	r22, 0x07	; 7
+     a2a:	81 e0       	ldi	r24, 0x01	; 1
+     a2c:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     a30:	b2 c0       	rjmp	.+356    	; 0xb96 <main+0x300>
+		}
+		else if (temperature >= 30 && temperature < 40)
+     a32:	c6 01       	movw	r24, r12
+     a34:	4e 97       	sbiw	r24, 0x1e	; 30
+     a36:	0a 97       	sbiw	r24, 0x0a	; 10
+     a38:	48 f5       	brcc	.+82     	; 0xa8c <main+0x1f6>
+		{
+			DIO_voidSetPinValue(PORTB_ID,PIN0,PIN_LOW);
+     a3a:	40 e0       	ldi	r20, 0x00	; 0
+     a3c:	60 e0       	ldi	r22, 0x00	; 0
+     a3e:	81 e0       	ldi	r24, 0x01	; 1
+     a40:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN1,PIN_LOW);
+     a44:	40 e0       	ldi	r20, 0x00	; 0
+     a46:	61 e0       	ldi	r22, 0x01	; 1
+     a48:	81 e0       	ldi	r24, 0x01	; 1
+     a4a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN2,PIN_LOW);
+     a4e:	40 e0       	ldi	r20, 0x00	; 0
+     a50:	62 e0       	ldi	r22, 0x02	; 2
+     a52:	81 e0       	ldi	r24, 0x01	; 1
+     a54:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN3,PIN_LOW);
+     a58:	40 e0       	ldi	r20, 0x00	; 0
+     a5a:	63 e0       	ldi	r22, 0x03	; 3
+     a5c:	81 e0       	ldi	r24, 0x01	; 1
+     a5e:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN4,PIN_LOW);
+     a62:	40 e0       	ldi	r20, 0x00	; 0
+     a64:	64 e0       	ldi	r22, 0x04	; 4
+     a66:	81 e0       	ldi	r24, 0x01	; 1
+     a68:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN5,PIN_LOW);
+     a6c:	40 e0       	ldi	r20, 0x00	; 0
+     a6e:	65 e0       	ldi	r22, 0x05	; 5
+     a70:	81 e0       	ldi	r24, 0x01	; 1
+     a72:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN6,PIN_HIGH);  // 0b 01000000 -> 64
+     a76:	41 e0       	ldi	r20, 0x01	; 1
+     a78:	66 e0       	ldi	r22, 0x06	; 6
+     a7a:	81 e0       	ldi	r24, 0x01	; 1
+     a7c:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN7,PIN_LOW);
+     a80:	40 e0       	ldi	r20, 0x00	; 0
+     a82:	67 e0       	ldi	r22, 0x07	; 7
+     a84:	81 e0       	ldi	r24, 0x01	; 1
+     a86:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     a8a:	85 c0       	rjmp	.+266    	; 0xb96 <main+0x300>
+
+		}
+		else if (temperature >= 40 && temperature < 50)
+     a8c:	c6 01       	movw	r24, r12
+     a8e:	88 97       	sbiw	r24, 0x28	; 40
+     a90:	0a 97       	sbiw	r24, 0x0a	; 10
+     a92:	48 f5       	brcc	.+82     	; 0xae6 <main+0x250>
+		{
+			DIO_voidSetPinValue(PORTB_ID,PIN0,PIN_LOW);
+     a94:	40 e0       	ldi	r20, 0x00	; 0
+     a96:	60 e0       	ldi	r22, 0x00	; 0
+     a98:	81 e0       	ldi	r24, 0x01	; 1
+     a9a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN1,PIN_LOW);
+     a9e:	40 e0       	ldi	r20, 0x00	; 0
+     aa0:	61 e0       	ldi	r22, 0x01	; 1
+     aa2:	81 e0       	ldi	r24, 0x01	; 1
+     aa4:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN2,PIN_LOW);
+     aa8:	40 e0       	ldi	r20, 0x00	; 0
+     aaa:	62 e0       	ldi	r22, 0x02	; 2
+     aac:	81 e0       	ldi	r24, 0x01	; 1
+     aae:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN3,PIN_LOW);
+     ab2:	40 e0       	ldi	r20, 0x00	; 0
+     ab4:	63 e0       	ldi	r22, 0x03	; 3
+     ab6:	81 e0       	ldi	r24, 0x01	; 1
+     ab8:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN4,PIN_LOW);
+     abc:	40 e0       	ldi	r20, 0x00	; 0
+     abe:	64 e0       	ldi	r22, 0x04	; 4
+     ac0:	81 e0       	ldi	r24, 0x01	; 1
+     ac2:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN5,PIN_LOW);  // 0b 10000000  -> 128
+     ac6:	40 e0       	ldi	r20, 0x00	; 0
+     ac8:	65 e0       	ldi	r22, 0x05	; 5
+     aca:	81 e0       	ldi	r24, 0x01	; 1
+     acc:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN6,PIN_LOW);
+     ad0:	40 e0       	ldi	r20, 0x00	; 0
+     ad2:	66 e0       	ldi	r22, 0x06	; 6
+     ad4:	81 e0       	ldi	r24, 0x01	; 1
+     ad6:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN7,PIN_HIGH);
+     ada:	41 e0       	ldi	r20, 0x01	; 1
+     adc:	67 e0       	ldi	r22, 0x07	; 7
+     ade:	81 e0       	ldi	r24, 0x01	; 1
+     ae0:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     ae4:	58 c0       	rjmp	.+176    	; 0xb96 <main+0x300>
+		}
+		else if (temperature >= 50 && temperature < 60)
+     ae6:	82 e3       	ldi	r24, 0x32	; 50
+     ae8:	c8 1a       	sub	r12, r24
+     aea:	d1 08       	sbc	r13, r1
+     aec:	9a e0       	ldi	r25, 0x0A	; 10
+     aee:	c9 16       	cp	r12, r25
+     af0:	d1 04       	cpc	r13, r1
+     af2:	48 f5       	brcc	.+82     	; 0xb46 <main+0x2b0>
+		{
+			DIO_voidSetPinValue(PORTB_ID,PIN0,PIN_LOW);
+     af4:	40 e0       	ldi	r20, 0x00	; 0
+     af6:	60 e0       	ldi	r22, 0x00	; 0
+     af8:	81 e0       	ldi	r24, 0x01	; 1
+     afa:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN1,PIN_LOW);
+     afe:	40 e0       	ldi	r20, 0x00	; 0
+     b00:	61 e0       	ldi	r22, 0x01	; 1
+     b02:	81 e0       	ldi	r24, 0x01	; 1
+     b04:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN2,PIN_LOW);
+     b08:	40 e0       	ldi	r20, 0x00	; 0
+     b0a:	62 e0       	ldi	r22, 0x02	; 2
+     b0c:	81 e0       	ldi	r24, 0x01	; 1
+     b0e:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN3,PIN_LOW);
+     b12:	40 e0       	ldi	r20, 0x00	; 0
+     b14:	63 e0       	ldi	r22, 0x03	; 3
+     b16:	81 e0       	ldi	r24, 0x01	; 1
+     b18:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN4,PIN_LOW);
+     b1c:	40 e0       	ldi	r20, 0x00	; 0
+     b1e:	64 e0       	ldi	r22, 0x04	; 4
+     b20:	81 e0       	ldi	r24, 0x01	; 1
+     b22:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN5,PIN_LOW);
+     b26:	40 e0       	ldi	r20, 0x00	; 0
+     b28:	65 e0       	ldi	r22, 0x05	; 5
+     b2a:	81 e0       	ldi	r24, 0x01	; 1
+     b2c:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN6,PIN_HIGH);  // 0b 11000000  -> 192
+     b30:	41 e0       	ldi	r20, 0x01	; 1
+     b32:	66 e0       	ldi	r22, 0x06	; 6
+     b34:	81 e0       	ldi	r24, 0x01	; 1
+     b36:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN7,PIN_HIGH);
+     b3a:	41 e0       	ldi	r20, 0x01	; 1
+     b3c:	67 e0       	ldi	r22, 0x07	; 7
+     b3e:	81 e0       	ldi	r24, 0x01	; 1
+     b40:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     b44:	28 c0       	rjmp	.+80     	; 0xb96 <main+0x300>
+		}
+		else
+		{
+			DIO_voidSetPinValue(PORTB_ID,PIN0,PIN_HIGH);
+     b46:	41 e0       	ldi	r20, 0x01	; 1
+     b48:	60 e0       	ldi	r22, 0x00	; 0
+     b4a:	81 e0       	ldi	r24, 0x01	; 1
+     b4c:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN1,PIN_HIGH);
+     b50:	41 e0       	ldi	r20, 0x01	; 1
+     b52:	61 e0       	ldi	r22, 0x01	; 1
+     b54:	81 e0       	ldi	r24, 0x01	; 1
+     b56:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN2,PIN_HIGH);
+     b5a:	41 e0       	ldi	r20, 0x01	; 1
+     b5c:	62 e0       	ldi	r22, 0x02	; 2
+     b5e:	81 e0       	ldi	r24, 0x01	; 1
+     b60:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN3,PIN_HIGH);
+     b64:	41 e0       	ldi	r20, 0x01	; 1
+     b66:	63 e0       	ldi	r22, 0x03	; 3
+     b68:	81 e0       	ldi	r24, 0x01	; 1
+     b6a:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN4,PIN_HIGH);
+     b6e:	41 e0       	ldi	r20, 0x01	; 1
+     b70:	64 e0       	ldi	r22, 0x04	; 4
+     b72:	81 e0       	ldi	r24, 0x01	; 1
+     b74:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN5,PIN_HIGH);
+     b78:	41 e0       	ldi	r20, 0x01	; 1
+     b7a:	65 e0       	ldi	r22, 0x05	; 5
+     b7c:	81 e0       	ldi	r24, 0x01	; 1
+     b7e:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN6,PIN_HIGH);
+     b82:	41 e0       	ldi	r20, 0x01	; 1
+     b84:	66 e0       	ldi	r22, 0x06	; 6
+     b86:	81 e0       	ldi	r24, 0x01	; 1
+     b88:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+			DIO_voidSetPinValue(PORTB_ID,PIN7,PIN_HIGH);
+     b8c:	41 e0       	ldi	r20, 0x01	; 1
+     b8e:	67 e0       	ldi	r22, 0x07	; 7
+     b90:	81 e0       	ldi	r24, 0x01	; 1
+     b92:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+		}
+		
+		
+	/********************* AC LAMP  *****************************/
+
+		ADC_CHANNEL_SELECT(ADC_CHANNEL1);
+     b96:	81 e0       	ldi	r24, 0x01	; 1
+     b98:	0e 94 68 00 	call	0xd0	; 0xd0 <ADC_CHANNEL_SELECT>
+		LDR_Digital_Value = ADC_Read_value(ADC_CHANNEL1);   //0 -> 1023
+     b9c:	81 e0       	ldi	r24, 0x01	; 1
+     b9e:	0e 94 73 00 	call	0xe6	; 0xe6 <ADC_Read_value>
+     ba2:	6c 01       	movw	r12, r24
+     ba4:	e1 2c       	mov	r14, r1
+     ba6:	f1 2c       	mov	r15, r1
+		
+		u8 Wireless_received_data = 0;
+		if(USART_Available()){
+     ba8:	0e 94 ba 06 	call	0xd74	; 0xd74 <USART_Available>
+     bac:	88 23       	and	r24, r24
+     bae:	21 f0       	breq	.+8      	; 0xbb8 <main+0x322>
+			Wireless_received_data=USART_Receive();
+     bb0:	0e 94 b6 06 	call	0xd6c	; 0xd6c <USART_Receive>
+     bb4:	c8 2f       	mov	r28, r24
+     bb6:	01 c0       	rjmp	.+2      	; 0xbba <main+0x324>
+	/********************* AC LAMP  *****************************/
+
+		ADC_CHANNEL_SELECT(ADC_CHANNEL1);
+		LDR_Digital_Value = ADC_Read_value(ADC_CHANNEL1);   //0 -> 1023
+		
+		u8 Wireless_received_data = 0;
+     bb8:	c0 e0       	ldi	r28, 0x00	; 0
+		if(USART_Available()){
+			Wireless_received_data=USART_Receive();
+		}
+			
+		if (LDR_Digital_Value > 500 )
+     bba:	25 ef       	ldi	r18, 0xF5	; 245
+     bbc:	c2 16       	cp	r12, r18
+     bbe:	21 e0       	ldi	r18, 0x01	; 1
+     bc0:	d2 06       	cpc	r13, r18
+     bc2:	e1 04       	cpc	r14, r1
+     bc4:	f1 04       	cpc	r15, r1
+     bc6:	d0 f0       	brcs	.+52     	; 0xbfc <main+0x366>
+		{
+			Lcd_Goto_Row_Column(3, 6);
+     bc8:	66 e0       	ldi	r22, 0x06	; 6
+     bca:	83 e0       	ldi	r24, 0x03	; 3
+     bcc:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+			Lcd_DisplayStr("     ");     // clear 5 places
+     bd0:	81 ea       	ldi	r24, 0xA1	; 161
+     bd2:	90 e0       	ldi	r25, 0x00	; 0
+     bd4:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+			
+			Lcd_Goto_Row_Column(3, 6);
+     bd8:	66 e0       	ldi	r22, 0x06	; 6
+     bda:	83 e0       	ldi	r24, 0x03	; 3
+     bdc:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+			Lcd_DisplayStr("Day");
+     be0:	87 ea       	ldi	r24, 0xA7	; 167
+     be2:	90 e0       	ldi	r25, 0x00	; 0
+     be4:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+     be8:	8f e7       	ldi	r24, 0x7F	; 127
+     bea:	99 ea       	ldi	r25, 0xA9	; 169
+     bec:	23 e0       	ldi	r18, 0x03	; 3
+     bee:	81 50       	subi	r24, 0x01	; 1
+     bf0:	90 40       	sbci	r25, 0x00	; 0
+     bf2:	20 40       	sbci	r18, 0x00	; 0
+     bf4:	e1 f7       	brne	.-8      	; 0xbee <main+0x358>
+     bf6:	00 c0       	rjmp	.+0      	; 0xbf8 <main+0x362>
+     bf8:	00 00       	nop
+     bfa:	20 c0       	rjmp	.+64     	; 0xc3c <main+0x3a6>
+			_delay_ms(150);
+		}
+		else if (LDR_Digital_Value <= 500)
+     bfc:	85 ef       	ldi	r24, 0xF5	; 245
+     bfe:	c8 16       	cp	r12, r24
+     c00:	81 e0       	ldi	r24, 0x01	; 1
+     c02:	d8 06       	cpc	r13, r24
+     c04:	e1 04       	cpc	r14, r1
+     c06:	f1 04       	cpc	r15, r1
+     c08:	c8 f4       	brcc	.+50     	; 0xc3c <main+0x3a6>
+		{
+			Lcd_Goto_Row_Column(3, 6);
+     c0a:	66 e0       	ldi	r22, 0x06	; 6
+     c0c:	83 e0       	ldi	r24, 0x03	; 3
+     c0e:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+			Lcd_DisplayStr("     ");     // clear 5 places
+     c12:	81 ea       	ldi	r24, 0xA1	; 161
+     c14:	90 e0       	ldi	r25, 0x00	; 0
+     c16:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+			
+			Lcd_Goto_Row_Column(3, 6);
+     c1a:	66 e0       	ldi	r22, 0x06	; 6
+     c1c:	83 e0       	ldi	r24, 0x03	; 3
+     c1e:	0e 94 50 03 	call	0x6a0	; 0x6a0 <Lcd_Goto_Row_Column>
+			Lcd_DisplayStr("Night");
+     c22:	8b ea       	ldi	r24, 0xAB	; 171
+     c24:	90 e0       	ldi	r25, 0x00	; 0
+     c26:	0e 94 bd 03 	call	0x77a	; 0x77a <Lcd_DisplayStr>
+     c2a:	9f e7       	ldi	r25, 0x7F	; 127
+     c2c:	29 ea       	ldi	r18, 0xA9	; 169
+     c2e:	83 e0       	ldi	r24, 0x03	; 3
+     c30:	91 50       	subi	r25, 0x01	; 1
+     c32:	20 40       	sbci	r18, 0x00	; 0
+     c34:	80 40       	sbci	r24, 0x00	; 0
+     c36:	e1 f7       	brne	.-8      	; 0xc30 <main+0x39a>
+     c38:	00 c0       	rjmp	.+0      	; 0xc3a <main+0x3a4>
+     c3a:	00 00       	nop
+			_delay_ms(150);
+		}
+		
+		if(LDR_Digital_Value > 500 && DIO_voidGetBitValue(PORTA_ID,PIN3)==PIN_HIGH)  //Day, Selected Automatic Control
+     c3c:	95 ef       	ldi	r25, 0xF5	; 245
+     c3e:	c9 16       	cp	r12, r25
+     c40:	91 e0       	ldi	r25, 0x01	; 1
+     c42:	d9 06       	cpc	r13, r25
+     c44:	e1 04       	cpc	r14, r1
+     c46:	f1 04       	cpc	r15, r1
+     c48:	60 f0       	brcs	.+24     	; 0xc62 <main+0x3cc>
+     c4a:	63 e0       	ldi	r22, 0x03	; 3
+     c4c:	80 e0       	ldi	r24, 0x00	; 0
+     c4e:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     c52:	81 30       	cpi	r24, 0x01	; 1
+     c54:	31 f4       	brne	.+12     	; 0xc62 <main+0x3cc>
+		{
+			
+			DIO_voidSetPinValue(PORTA_ID, PIN2, PIN_LOW);  // Turn the Lamp OFF
+     c56:	40 e0       	ldi	r20, 0x00	; 0
+     c58:	62 e0       	ldi	r22, 0x02	; 2
+     c5a:	80 e0       	ldi	r24, 0x00	; 0
+     c5c:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     c60:	6e ce       	rjmp	.-804    	; 0x93e <main+0xa8>
+			
+		}
+		else if(LDR_Digital_Value <= 500 && DIO_voidGetBitValue(PORTA_ID,PIN3)==PIN_HIGH)  //Night, Selected Automatic Control
+     c62:	25 ef       	ldi	r18, 0xF5	; 245
+     c64:	c2 16       	cp	r12, r18
+     c66:	21 e0       	ldi	r18, 0x01	; 1
+     c68:	d2 06       	cpc	r13, r18
+     c6a:	e1 04       	cpc	r14, r1
+     c6c:	f1 04       	cpc	r15, r1
+     c6e:	60 f4       	brcc	.+24     	; 0xc88 <main+0x3f2>
+     c70:	63 e0       	ldi	r22, 0x03	; 3
+     c72:	80 e0       	ldi	r24, 0x00	; 0
+     c74:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     c78:	81 30       	cpi	r24, 0x01	; 1
+     c7a:	31 f4       	brne	.+12     	; 0xc88 <main+0x3f2>
+		{
+			
+			DIO_voidSetPinValue(PORTA_ID, PIN2, PIN_HIGH);  // Turn the Lamp ON
+     c7c:	41 e0       	ldi	r20, 0x01	; 1
+     c7e:	62 e0       	ldi	r22, 0x02	; 2
+     c80:	80 e0       	ldi	r24, 0x00	; 0
+     c82:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     c86:	5b ce       	rjmp	.-842    	; 0x93e <main+0xa8>
+			
+		}
+		
+		else if(DIO_voidGetBitValue(PORTA_ID,PIN6)==PIN_HIGH && DIO_voidGetBitValue(PORTA_ID,PIN4)==PIN_HIGH){   //Switch ON, Selected Manual Control
+     c88:	66 e0       	ldi	r22, 0x06	; 6
+     c8a:	80 e0       	ldi	r24, 0x00	; 0
+     c8c:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     c90:	81 30       	cpi	r24, 0x01	; 1
+     c92:	61 f4       	brne	.+24     	; 0xcac <main+0x416>
+     c94:	64 e0       	ldi	r22, 0x04	; 4
+     c96:	80 e0       	ldi	r24, 0x00	; 0
+     c98:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     c9c:	81 30       	cpi	r24, 0x01	; 1
+     c9e:	31 f4       	brne	.+12     	; 0xcac <main+0x416>
+			
+			DIO_voidSetPinValue(PORTA_ID, PIN2, PIN_HIGH);  
+     ca0:	41 e0       	ldi	r20, 0x01	; 1
+     ca2:	62 e0       	ldi	r22, 0x02	; 2
+     ca4:	80 e0       	ldi	r24, 0x00	; 0
+     ca6:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     caa:	49 ce       	rjmp	.-878    	; 0x93e <main+0xa8>
+			
+		}
+		else if(DIO_voidGetBitValue(PORTA_ID,PIN6)==PIN_LOW && DIO_voidGetBitValue(PORTA_ID,PIN4)==PIN_HIGH)  //Switch OFF, Selected Manual Control
+     cac:	66 e0       	ldi	r22, 0x06	; 6
+     cae:	80 e0       	ldi	r24, 0x00	; 0
+     cb0:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     cb4:	81 11       	cpse	r24, r1
+     cb6:	0b c0       	rjmp	.+22     	; 0xcce <main+0x438>
+     cb8:	64 e0       	ldi	r22, 0x04	; 4
+     cba:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     cbe:	81 30       	cpi	r24, 0x01	; 1
+     cc0:	31 f4       	brne	.+12     	; 0xcce <main+0x438>
+		{
+			
+			DIO_voidSetPinValue(PORTA_ID, PIN2, PIN_LOW);
+     cc2:	40 e0       	ldi	r20, 0x00	; 0
+     cc4:	62 e0       	ldi	r22, 0x02	; 2
+     cc6:	80 e0       	ldi	r24, 0x00	; 0
+     cc8:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     ccc:	38 ce       	rjmp	.-912    	; 0x93e <main+0xa8>
+		
+		}
+		
+		else if (Wireless_received_data == 'H' && DIO_voidGetBitValue(PORTA_ID, PIN5) == 1)  // High received, Selected Wireless Control 
+     cce:	c8 34       	cpi	r28, 0x48	; 72
+     cd0:	61 f4       	brne	.+24     	; 0xcea <main+0x454>
+     cd2:	65 e0       	ldi	r22, 0x05	; 5
+     cd4:	80 e0       	ldi	r24, 0x00	; 0
+     cd6:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     cda:	81 30       	cpi	r24, 0x01	; 1
+     cdc:	31 f4       	brne	.+12     	; 0xcea <main+0x454>
+		{
+			DIO_voidSetPinValue(PORTA_ID, PIN2, PIN_HIGH);
+     cde:	41 e0       	ldi	r20, 0x01	; 1
+     ce0:	62 e0       	ldi	r22, 0x02	; 2
+     ce2:	80 e0       	ldi	r24, 0x00	; 0
+     ce4:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     ce8:	2a ce       	rjmp	.-940    	; 0x93e <main+0xa8>
+		}
+		else if (Wireless_received_data == 'L' && DIO_voidGetBitValue(PORTA_ID, PIN5) == 1)  // Low received, Selected Wireless Control
+     cea:	cc 34       	cpi	r28, 0x4C	; 76
+     cec:	09 f0       	breq	.+2      	; 0xcf0 <main+0x45a>
+     cee:	27 ce       	rjmp	.-946    	; 0x93e <main+0xa8>
+     cf0:	65 e0       	ldi	r22, 0x05	; 5
+     cf2:	80 e0       	ldi	r24, 0x00	; 0
+     cf4:	0e 94 9f 01 	call	0x33e	; 0x33e <DIO_voidGetBitValue>
+     cf8:	81 30       	cpi	r24, 0x01	; 1
+     cfa:	09 f0       	breq	.+2      	; 0xcfe <main+0x468>
+     cfc:	20 ce       	rjmp	.-960    	; 0x93e <main+0xa8>
+		{
+			DIO_voidSetPinValue(PORTA_ID, PIN2, PIN_LOW);
+     cfe:	40 e0       	ldi	r20, 0x00	; 0
+     d00:	62 e0       	ldi	r22, 0x02	; 2
+     d02:	80 e0       	ldi	r24, 0x00	; 0
+     d04:	0e 94 2c 01 	call	0x258	; 0x258 <DIO_voidSetPinValue>
+     d08:	1a ce       	rjmp	.-972    	; 0x93e <main+0xa8>
+
+00000d0a <USART_Init>:
+
+
+void USART_Init(u16 UART_BAUDRATE)
+{
+	u8 LOC_Var =0;
+	u16 BAUD_PRESCALE= (((F_CPU / (UART_BAUDRATE * 16UL))) - 1);
+     d0a:	a0 e0       	ldi	r26, 0x00	; 0
+     d0c:	b0 e0       	ldi	r27, 0x00	; 0
+     d0e:	88 0f       	add	r24, r24
+     d10:	99 1f       	adc	r25, r25
+     d12:	aa 1f       	adc	r26, r26
+     d14:	bb 1f       	adc	r27, r27
+     d16:	88 0f       	add	r24, r24
+     d18:	99 1f       	adc	r25, r25
+     d1a:	aa 1f       	adc	r26, r26
+     d1c:	bb 1f       	adc	r27, r27
+     d1e:	9c 01       	movw	r18, r24
+     d20:	ad 01       	movw	r20, r26
+     d22:	22 0f       	add	r18, r18
+     d24:	33 1f       	adc	r19, r19
+     d26:	44 1f       	adc	r20, r20
+     d28:	55 1f       	adc	r21, r21
+     d2a:	22 0f       	add	r18, r18
+     d2c:	33 1f       	adc	r19, r19
+     d2e:	44 1f       	adc	r20, r20
+     d30:	55 1f       	adc	r21, r21
+     d32:	60 e0       	ldi	r22, 0x00	; 0
+     d34:	72 e1       	ldi	r23, 0x12	; 18
+     d36:	8a e7       	ldi	r24, 0x7A	; 122
+     d38:	90 e0       	ldi	r25, 0x00	; 0
+     d3a:	0e 94 bf 06 	call	0xd7e	; 0xd7e <__udivmodsi4>
+     d3e:	21 50       	subi	r18, 0x01	; 1
+     d40:	31 09       	sbc	r19, r1
+	
+
+	/*	Speed mode Double		*/
+	CLR_BIT(UCSRA, 1);
+     d42:	8b b1       	in	r24, 0x0b	; 11
+     d44:	8d 7f       	andi	r24, 0xFD	; 253
+     d46:	8b b9       	out	0x0b, r24	; 11
+	
+	/* Set baud rate */
+	UBRRH=(u8)(BAUD_PRESCALE>>8);
+     d48:	30 bd       	out	0x20, r19	; 32
+	UBRRL=(u8)BAUD_PRESCALE;
+     d4a:	29 b9       	out	0x09, r18	; 9
+	
+	
+	/* Enable receiver and transmitter Tx Rx 	*/
+	SET_BIT( UCSRB , 3 );
+     d4c:	8a b1       	in	r24, 0x0a	; 10
+     d4e:	88 60       	ori	r24, 0x08	; 8
+     d50:	8a b9       	out	0x0a, r24	; 10
+	SET_BIT( UCSRB , 4 );
+     d52:	8a b1       	in	r24, 0x0a	; 10
+     d54:	80 61       	ori	r24, 0x10	; 16
+     d56:	8a b9       	out	0x0a, r24	; 10
+	CLR_BIT( LOC_Var , 3 );
+	
+	/*Select 8-bits Data*/
+	SET_BIT( LOC_Var , 1 );
+	SET_BIT( LOC_Var , 2 );
+	CLR_BIT( UCSRB , 2 );
+     d58:	8a b1       	in	r24, 0x0a	; 10
+     d5a:	8b 7f       	andi	r24, 0xFB	; 251
+     d5c:	8a b9       	out	0x0a, r24	; 10
+	
+	/*Write Value in UCSRC Register */
+	SET_BIT(LOC_Var,7);
+	
+	/*Store UCSRC Register */	
+	UCSRC = LOC_Var;	
+     d5e:	86 e8       	ldi	r24, 0x86	; 134
+     d60:	80 bd       	out	0x20, r24	; 32
+     d62:	08 95       	ret
+
+00000d64 <USART_Transmit>:
+
+void USART_Transmit( u8 data )
+{
+		
+		/* Wait for empty transmit buffer */
+		while( GET_BIT(UCSRA,5) == 0 );
+     d64:	5d 9b       	sbis	0x0b, 5	; 11
+     d66:	fe cf       	rjmp	.-4      	; 0xd64 <USART_Transmit>
+		
+		/* Put data into buffer, sends the data */
+		UDR = data;
+     d68:	8c b9       	out	0x0c, r24	; 12
+     d6a:	08 95       	ret
+
+00000d6c <USART_Receive>:
+
+
+u8 USART_Receive(void)
+{
+	 /* Wait for data to be received */
+	 while (GET_BIT(UCSRA, 7) == 0);
+     d6c:	5f 9b       	sbis	0x0b, 7	; 11
+     d6e:	fe cf       	rjmp	.-4      	; 0xd6c <USART_Receive>
+	 
+	 /* Reading UDR automatically clears the RXC flag */
+	 return UDR;
+     d70:	8c b1       	in	r24, 0x0c	; 12
+}
+     d72:	08 95       	ret
+
+00000d74 <USART_Available>:
+
+
+u8 USART_Available(void)
+{
+	/* Returns 1 if unread data is in the receive buffer, 0 if empty */
+	return GET_BIT(UCSRA, 7);
+     d74:	8b b1       	in	r24, 0x0b	; 11
+}
+     d76:	88 1f       	adc	r24, r24
+     d78:	88 27       	eor	r24, r24
+     d7a:	88 1f       	adc	r24, r24
+     d7c:	08 95       	ret
+
+00000d7e <__udivmodsi4>:
+     d7e:	a1 e2       	ldi	r26, 0x21	; 33
+     d80:	1a 2e       	mov	r1, r26
+     d82:	aa 1b       	sub	r26, r26
+     d84:	bb 1b       	sub	r27, r27
+     d86:	fd 01       	movw	r30, r26
+     d88:	0d c0       	rjmp	.+26     	; 0xda4 <__udivmodsi4_ep>
+
+00000d8a <__udivmodsi4_loop>:
+     d8a:	aa 1f       	adc	r26, r26
+     d8c:	bb 1f       	adc	r27, r27
+     d8e:	ee 1f       	adc	r30, r30
+     d90:	ff 1f       	adc	r31, r31
+     d92:	a2 17       	cp	r26, r18
+     d94:	b3 07       	cpc	r27, r19
+     d96:	e4 07       	cpc	r30, r20
+     d98:	f5 07       	cpc	r31, r21
+     d9a:	20 f0       	brcs	.+8      	; 0xda4 <__udivmodsi4_ep>
+     d9c:	a2 1b       	sub	r26, r18
+     d9e:	b3 0b       	sbc	r27, r19
+     da0:	e4 0b       	sbc	r30, r20
+     da2:	f5 0b       	sbc	r31, r21
+
+00000da4 <__udivmodsi4_ep>:
+     da4:	66 1f       	adc	r22, r22
+     da6:	77 1f       	adc	r23, r23
+     da8:	88 1f       	adc	r24, r24
+     daa:	99 1f       	adc	r25, r25
+     dac:	1a 94       	dec	r1
+     dae:	69 f7       	brne	.-38     	; 0xd8a <__udivmodsi4_loop>
+     db0:	60 95       	com	r22
+     db2:	70 95       	com	r23
+     db4:	80 95       	com	r24
+     db6:	90 95       	com	r25
+     db8:	9b 01       	movw	r18, r22
+     dba:	ac 01       	movw	r20, r24
+     dbc:	bd 01       	movw	r22, r26
+     dbe:	cf 01       	movw	r24, r30
+     dc0:	08 95       	ret
+
+00000dc2 <__umulhisi3>:
+     dc2:	a2 9f       	mul	r26, r18
+     dc4:	b0 01       	movw	r22, r0
+     dc6:	b3 9f       	mul	r27, r19
+     dc8:	c0 01       	movw	r24, r0
+     dca:	a3 9f       	mul	r26, r19
+     dcc:	70 0d       	add	r23, r0
+     dce:	81 1d       	adc	r24, r1
+     dd0:	11 24       	eor	r1, r1
+     dd2:	91 1d       	adc	r25, r1
+     dd4:	b2 9f       	mul	r27, r18
+     dd6:	70 0d       	add	r23, r0
+     dd8:	81 1d       	adc	r24, r1
+     dda:	11 24       	eor	r1, r1
+     ddc:	91 1d       	adc	r25, r1
+     dde:	08 95       	ret
+
+00000de0 <sprintf>:
+     de0:	ae e0       	ldi	r26, 0x0E	; 14
+     de2:	b0 e0       	ldi	r27, 0x00	; 0
+     de4:	e6 ef       	ldi	r30, 0xF6	; 246
+     de6:	f6 e0       	ldi	r31, 0x06	; 6
+     de8:	0c 94 b1 09 	jmp	0x1362	; 0x1362 <__prologue_saves__+0x1c>
+     dec:	0d 89       	ldd	r16, Y+21	; 0x15
+     dee:	1e 89       	ldd	r17, Y+22	; 0x16
+     df0:	86 e0       	ldi	r24, 0x06	; 6
+     df2:	8c 83       	std	Y+4, r24	; 0x04
+     df4:	1a 83       	std	Y+2, r17	; 0x02
+     df6:	09 83       	std	Y+1, r16	; 0x01
+     df8:	8f ef       	ldi	r24, 0xFF	; 255
+     dfa:	9f e7       	ldi	r25, 0x7F	; 127
+     dfc:	9e 83       	std	Y+6, r25	; 0x06
+     dfe:	8d 83       	std	Y+5, r24	; 0x05
+     e00:	ae 01       	movw	r20, r28
+     e02:	47 5e       	subi	r20, 0xE7	; 231
+     e04:	5f 4f       	sbci	r21, 0xFF	; 255
+     e06:	6f 89       	ldd	r22, Y+23	; 0x17
+     e08:	78 8d       	ldd	r23, Y+24	; 0x18
+     e0a:	ce 01       	movw	r24, r28
+     e0c:	01 96       	adiw	r24, 0x01	; 1
+     e0e:	0e 94 12 07 	call	0xe24	; 0xe24 <vfprintf>
+     e12:	ef 81       	ldd	r30, Y+7	; 0x07
+     e14:	f8 85       	ldd	r31, Y+8	; 0x08
+     e16:	e0 0f       	add	r30, r16
+     e18:	f1 1f       	adc	r31, r17
+     e1a:	10 82       	st	Z, r1
+     e1c:	2e 96       	adiw	r28, 0x0e	; 14
+     e1e:	e4 e0       	ldi	r30, 0x04	; 4
+     e20:	0c 94 cd 09 	jmp	0x139a	; 0x139a <__epilogue_restores__+0x1c>
+
+00000e24 <vfprintf>:
+     e24:	ab e0       	ldi	r26, 0x0B	; 11
+     e26:	b0 e0       	ldi	r27, 0x00	; 0
+     e28:	e8 e1       	ldi	r30, 0x18	; 24
+     e2a:	f7 e0       	ldi	r31, 0x07	; 7
+     e2c:	0c 94 a3 09 	jmp	0x1346	; 0x1346 <__prologue_saves__>
+     e30:	6c 01       	movw	r12, r24
+     e32:	7b 01       	movw	r14, r22
+     e34:	8a 01       	movw	r16, r20
+     e36:	fc 01       	movw	r30, r24
+     e38:	17 82       	std	Z+7, r1	; 0x07
+     e3a:	16 82       	std	Z+6, r1	; 0x06
+     e3c:	83 81       	ldd	r24, Z+3	; 0x03
+     e3e:	81 ff       	sbrs	r24, 1
+     e40:	cc c1       	rjmp	.+920    	; 0x11da <vfprintf+0x3b6>
+     e42:	ce 01       	movw	r24, r28
+     e44:	01 96       	adiw	r24, 0x01	; 1
+     e46:	3c 01       	movw	r6, r24
+     e48:	f6 01       	movw	r30, r12
+     e4a:	93 81       	ldd	r25, Z+3	; 0x03
+     e4c:	f7 01       	movw	r30, r14
+     e4e:	93 fd       	sbrc	r25, 3
+     e50:	85 91       	lpm	r24, Z+
+     e52:	93 ff       	sbrs	r25, 3
+     e54:	81 91       	ld	r24, Z+
+     e56:	7f 01       	movw	r14, r30
+     e58:	88 23       	and	r24, r24
+     e5a:	09 f4       	brne	.+2      	; 0xe5e <vfprintf+0x3a>
+     e5c:	ba c1       	rjmp	.+884    	; 0x11d2 <vfprintf+0x3ae>
+     e5e:	85 32       	cpi	r24, 0x25	; 37
+     e60:	39 f4       	brne	.+14     	; 0xe70 <vfprintf+0x4c>
+     e62:	93 fd       	sbrc	r25, 3
+     e64:	85 91       	lpm	r24, Z+
+     e66:	93 ff       	sbrs	r25, 3
+     e68:	81 91       	ld	r24, Z+
+     e6a:	7f 01       	movw	r14, r30
+     e6c:	85 32       	cpi	r24, 0x25	; 37
+     e6e:	29 f4       	brne	.+10     	; 0xe7a <vfprintf+0x56>
+     e70:	b6 01       	movw	r22, r12
+     e72:	90 e0       	ldi	r25, 0x00	; 0
+     e74:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+     e78:	e7 cf       	rjmp	.-50     	; 0xe48 <vfprintf+0x24>
+     e7a:	91 2c       	mov	r9, r1
+     e7c:	21 2c       	mov	r2, r1
+     e7e:	31 2c       	mov	r3, r1
+     e80:	ff e1       	ldi	r31, 0x1F	; 31
+     e82:	f3 15       	cp	r31, r3
+     e84:	d8 f0       	brcs	.+54     	; 0xebc <vfprintf+0x98>
+     e86:	8b 32       	cpi	r24, 0x2B	; 43
+     e88:	79 f0       	breq	.+30     	; 0xea8 <vfprintf+0x84>
+     e8a:	38 f4       	brcc	.+14     	; 0xe9a <vfprintf+0x76>
+     e8c:	80 32       	cpi	r24, 0x20	; 32
+     e8e:	79 f0       	breq	.+30     	; 0xeae <vfprintf+0x8a>
+     e90:	83 32       	cpi	r24, 0x23	; 35
+     e92:	a1 f4       	brne	.+40     	; 0xebc <vfprintf+0x98>
+     e94:	23 2d       	mov	r18, r3
+     e96:	20 61       	ori	r18, 0x10	; 16
+     e98:	1d c0       	rjmp	.+58     	; 0xed4 <vfprintf+0xb0>
+     e9a:	8d 32       	cpi	r24, 0x2D	; 45
+     e9c:	61 f0       	breq	.+24     	; 0xeb6 <vfprintf+0x92>
+     e9e:	80 33       	cpi	r24, 0x30	; 48
+     ea0:	69 f4       	brne	.+26     	; 0xebc <vfprintf+0x98>
+     ea2:	23 2d       	mov	r18, r3
+     ea4:	21 60       	ori	r18, 0x01	; 1
+     ea6:	16 c0       	rjmp	.+44     	; 0xed4 <vfprintf+0xb0>
+     ea8:	83 2d       	mov	r24, r3
+     eaa:	82 60       	ori	r24, 0x02	; 2
+     eac:	38 2e       	mov	r3, r24
+     eae:	e3 2d       	mov	r30, r3
+     eb0:	e4 60       	ori	r30, 0x04	; 4
+     eb2:	3e 2e       	mov	r3, r30
+     eb4:	2a c0       	rjmp	.+84     	; 0xf0a <vfprintf+0xe6>
+     eb6:	f3 2d       	mov	r31, r3
+     eb8:	f8 60       	ori	r31, 0x08	; 8
+     eba:	1d c0       	rjmp	.+58     	; 0xef6 <vfprintf+0xd2>
+     ebc:	37 fc       	sbrc	r3, 7
+     ebe:	2d c0       	rjmp	.+90     	; 0xf1a <vfprintf+0xf6>
+     ec0:	20 ed       	ldi	r18, 0xD0	; 208
+     ec2:	28 0f       	add	r18, r24
+     ec4:	2a 30       	cpi	r18, 0x0A	; 10
+     ec6:	40 f0       	brcs	.+16     	; 0xed8 <vfprintf+0xb4>
+     ec8:	8e 32       	cpi	r24, 0x2E	; 46
+     eca:	b9 f4       	brne	.+46     	; 0xefa <vfprintf+0xd6>
+     ecc:	36 fc       	sbrc	r3, 6
+     ece:	81 c1       	rjmp	.+770    	; 0x11d2 <vfprintf+0x3ae>
+     ed0:	23 2d       	mov	r18, r3
+     ed2:	20 64       	ori	r18, 0x40	; 64
+     ed4:	32 2e       	mov	r3, r18
+     ed6:	19 c0       	rjmp	.+50     	; 0xf0a <vfprintf+0xe6>
+     ed8:	36 fe       	sbrs	r3, 6
+     eda:	06 c0       	rjmp	.+12     	; 0xee8 <vfprintf+0xc4>
+     edc:	8a e0       	ldi	r24, 0x0A	; 10
+     ede:	98 9e       	mul	r9, r24
+     ee0:	20 0d       	add	r18, r0
+     ee2:	11 24       	eor	r1, r1
+     ee4:	92 2e       	mov	r9, r18
+     ee6:	11 c0       	rjmp	.+34     	; 0xf0a <vfprintf+0xe6>
+     ee8:	ea e0       	ldi	r30, 0x0A	; 10
+     eea:	2e 9e       	mul	r2, r30
+     eec:	20 0d       	add	r18, r0
+     eee:	11 24       	eor	r1, r1
+     ef0:	22 2e       	mov	r2, r18
+     ef2:	f3 2d       	mov	r31, r3
+     ef4:	f0 62       	ori	r31, 0x20	; 32
+     ef6:	3f 2e       	mov	r3, r31
+     ef8:	08 c0       	rjmp	.+16     	; 0xf0a <vfprintf+0xe6>
+     efa:	8c 36       	cpi	r24, 0x6C	; 108
+     efc:	21 f4       	brne	.+8      	; 0xf06 <vfprintf+0xe2>
+     efe:	83 2d       	mov	r24, r3
+     f00:	80 68       	ori	r24, 0x80	; 128
+     f02:	38 2e       	mov	r3, r24
+     f04:	02 c0       	rjmp	.+4      	; 0xf0a <vfprintf+0xe6>
+     f06:	88 36       	cpi	r24, 0x68	; 104
+     f08:	41 f4       	brne	.+16     	; 0xf1a <vfprintf+0xf6>
+     f0a:	f7 01       	movw	r30, r14
+     f0c:	93 fd       	sbrc	r25, 3
+     f0e:	85 91       	lpm	r24, Z+
+     f10:	93 ff       	sbrs	r25, 3
+     f12:	81 91       	ld	r24, Z+
+     f14:	7f 01       	movw	r14, r30
+     f16:	81 11       	cpse	r24, r1
+     f18:	b3 cf       	rjmp	.-154    	; 0xe80 <vfprintf+0x5c>
+     f1a:	98 2f       	mov	r25, r24
+     f1c:	9f 7d       	andi	r25, 0xDF	; 223
+     f1e:	95 54       	subi	r25, 0x45	; 69
+     f20:	93 30       	cpi	r25, 0x03	; 3
+     f22:	28 f4       	brcc	.+10     	; 0xf2e <vfprintf+0x10a>
+     f24:	0c 5f       	subi	r16, 0xFC	; 252
+     f26:	1f 4f       	sbci	r17, 0xFF	; 255
+     f28:	9f e3       	ldi	r25, 0x3F	; 63
+     f2a:	99 83       	std	Y+1, r25	; 0x01
+     f2c:	0d c0       	rjmp	.+26     	; 0xf48 <vfprintf+0x124>
+     f2e:	83 36       	cpi	r24, 0x63	; 99
+     f30:	31 f0       	breq	.+12     	; 0xf3e <vfprintf+0x11a>
+     f32:	83 37       	cpi	r24, 0x73	; 115
+     f34:	71 f0       	breq	.+28     	; 0xf52 <vfprintf+0x12e>
+     f36:	83 35       	cpi	r24, 0x53	; 83
+     f38:	09 f0       	breq	.+2      	; 0xf3c <vfprintf+0x118>
+     f3a:	59 c0       	rjmp	.+178    	; 0xfee <vfprintf+0x1ca>
+     f3c:	21 c0       	rjmp	.+66     	; 0xf80 <vfprintf+0x15c>
+     f3e:	f8 01       	movw	r30, r16
+     f40:	80 81       	ld	r24, Z
+     f42:	89 83       	std	Y+1, r24	; 0x01
+     f44:	0e 5f       	subi	r16, 0xFE	; 254
+     f46:	1f 4f       	sbci	r17, 0xFF	; 255
+     f48:	88 24       	eor	r8, r8
+     f4a:	83 94       	inc	r8
+     f4c:	91 2c       	mov	r9, r1
+     f4e:	53 01       	movw	r10, r6
+     f50:	13 c0       	rjmp	.+38     	; 0xf78 <vfprintf+0x154>
+     f52:	28 01       	movw	r4, r16
+     f54:	f2 e0       	ldi	r31, 0x02	; 2
+     f56:	4f 0e       	add	r4, r31
+     f58:	51 1c       	adc	r5, r1
+     f5a:	f8 01       	movw	r30, r16
+     f5c:	a0 80       	ld	r10, Z
+     f5e:	b1 80       	ldd	r11, Z+1	; 0x01
+     f60:	36 fe       	sbrs	r3, 6
+     f62:	03 c0       	rjmp	.+6      	; 0xf6a <vfprintf+0x146>
+     f64:	69 2d       	mov	r22, r9
+     f66:	70 e0       	ldi	r23, 0x00	; 0
+     f68:	02 c0       	rjmp	.+4      	; 0xf6e <vfprintf+0x14a>
+     f6a:	6f ef       	ldi	r22, 0xFF	; 255
+     f6c:	7f ef       	ldi	r23, 0xFF	; 255
+     f6e:	c5 01       	movw	r24, r10
+     f70:	0e 94 fe 08 	call	0x11fc	; 0x11fc <strnlen>
+     f74:	4c 01       	movw	r8, r24
+     f76:	82 01       	movw	r16, r4
+     f78:	f3 2d       	mov	r31, r3
+     f7a:	ff 77       	andi	r31, 0x7F	; 127
+     f7c:	3f 2e       	mov	r3, r31
+     f7e:	16 c0       	rjmp	.+44     	; 0xfac <vfprintf+0x188>
+     f80:	28 01       	movw	r4, r16
+     f82:	22 e0       	ldi	r18, 0x02	; 2
+     f84:	42 0e       	add	r4, r18
+     f86:	51 1c       	adc	r5, r1
+     f88:	f8 01       	movw	r30, r16
+     f8a:	a0 80       	ld	r10, Z
+     f8c:	b1 80       	ldd	r11, Z+1	; 0x01
+     f8e:	36 fe       	sbrs	r3, 6
+     f90:	03 c0       	rjmp	.+6      	; 0xf98 <vfprintf+0x174>
+     f92:	69 2d       	mov	r22, r9
+     f94:	70 e0       	ldi	r23, 0x00	; 0
+     f96:	02 c0       	rjmp	.+4      	; 0xf9c <vfprintf+0x178>
+     f98:	6f ef       	ldi	r22, 0xFF	; 255
+     f9a:	7f ef       	ldi	r23, 0xFF	; 255
+     f9c:	c5 01       	movw	r24, r10
+     f9e:	0e 94 f3 08 	call	0x11e6	; 0x11e6 <strnlen_P>
+     fa2:	4c 01       	movw	r8, r24
+     fa4:	f3 2d       	mov	r31, r3
+     fa6:	f0 68       	ori	r31, 0x80	; 128
+     fa8:	3f 2e       	mov	r3, r31
+     faa:	82 01       	movw	r16, r4
+     fac:	33 fc       	sbrc	r3, 3
+     fae:	1b c0       	rjmp	.+54     	; 0xfe6 <vfprintf+0x1c2>
+     fb0:	82 2d       	mov	r24, r2
+     fb2:	90 e0       	ldi	r25, 0x00	; 0
+     fb4:	88 16       	cp	r8, r24
+     fb6:	99 06       	cpc	r9, r25
+     fb8:	b0 f4       	brcc	.+44     	; 0xfe6 <vfprintf+0x1c2>
+     fba:	b6 01       	movw	r22, r12
+     fbc:	80 e2       	ldi	r24, 0x20	; 32
+     fbe:	90 e0       	ldi	r25, 0x00	; 0
+     fc0:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+     fc4:	2a 94       	dec	r2
+     fc6:	f4 cf       	rjmp	.-24     	; 0xfb0 <vfprintf+0x18c>
+     fc8:	f5 01       	movw	r30, r10
+     fca:	37 fc       	sbrc	r3, 7
+     fcc:	85 91       	lpm	r24, Z+
+     fce:	37 fe       	sbrs	r3, 7
+     fd0:	81 91       	ld	r24, Z+
+     fd2:	5f 01       	movw	r10, r30
+     fd4:	b6 01       	movw	r22, r12
+     fd6:	90 e0       	ldi	r25, 0x00	; 0
+     fd8:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+     fdc:	21 10       	cpse	r2, r1
+     fde:	2a 94       	dec	r2
+     fe0:	21 e0       	ldi	r18, 0x01	; 1
+     fe2:	82 1a       	sub	r8, r18
+     fe4:	91 08       	sbc	r9, r1
+     fe6:	81 14       	cp	r8, r1
+     fe8:	91 04       	cpc	r9, r1
+     fea:	71 f7       	brne	.-36     	; 0xfc8 <vfprintf+0x1a4>
+     fec:	e8 c0       	rjmp	.+464    	; 0x11be <vfprintf+0x39a>
+     fee:	84 36       	cpi	r24, 0x64	; 100
+     ff0:	11 f0       	breq	.+4      	; 0xff6 <vfprintf+0x1d2>
+     ff2:	89 36       	cpi	r24, 0x69	; 105
+     ff4:	41 f5       	brne	.+80     	; 0x1046 <vfprintf+0x222>
+     ff6:	f8 01       	movw	r30, r16
+     ff8:	37 fe       	sbrs	r3, 7
+     ffa:	07 c0       	rjmp	.+14     	; 0x100a <vfprintf+0x1e6>
+     ffc:	60 81       	ld	r22, Z
+     ffe:	71 81       	ldd	r23, Z+1	; 0x01
+    1000:	82 81       	ldd	r24, Z+2	; 0x02
+    1002:	93 81       	ldd	r25, Z+3	; 0x03
+    1004:	0c 5f       	subi	r16, 0xFC	; 252
+    1006:	1f 4f       	sbci	r17, 0xFF	; 255
+    1008:	08 c0       	rjmp	.+16     	; 0x101a <vfprintf+0x1f6>
+    100a:	60 81       	ld	r22, Z
+    100c:	71 81       	ldd	r23, Z+1	; 0x01
+    100e:	07 2e       	mov	r0, r23
+    1010:	00 0c       	add	r0, r0
+    1012:	88 0b       	sbc	r24, r24
+    1014:	99 0b       	sbc	r25, r25
+    1016:	0e 5f       	subi	r16, 0xFE	; 254
+    1018:	1f 4f       	sbci	r17, 0xFF	; 255
+    101a:	f3 2d       	mov	r31, r3
+    101c:	ff 76       	andi	r31, 0x6F	; 111
+    101e:	3f 2e       	mov	r3, r31
+    1020:	97 ff       	sbrs	r25, 7
+    1022:	09 c0       	rjmp	.+18     	; 0x1036 <vfprintf+0x212>
+    1024:	90 95       	com	r25
+    1026:	80 95       	com	r24
+    1028:	70 95       	com	r23
+    102a:	61 95       	neg	r22
+    102c:	7f 4f       	sbci	r23, 0xFF	; 255
+    102e:	8f 4f       	sbci	r24, 0xFF	; 255
+    1030:	9f 4f       	sbci	r25, 0xFF	; 255
+    1032:	f0 68       	ori	r31, 0x80	; 128
+    1034:	3f 2e       	mov	r3, r31
+    1036:	2a e0       	ldi	r18, 0x0A	; 10
+    1038:	30 e0       	ldi	r19, 0x00	; 0
+    103a:	a3 01       	movw	r20, r6
+    103c:	0e 94 45 09 	call	0x128a	; 0x128a <__ultoa_invert>
+    1040:	88 2e       	mov	r8, r24
+    1042:	86 18       	sub	r8, r6
+    1044:	45 c0       	rjmp	.+138    	; 0x10d0 <vfprintf+0x2ac>
+    1046:	85 37       	cpi	r24, 0x75	; 117
+    1048:	31 f4       	brne	.+12     	; 0x1056 <vfprintf+0x232>
+    104a:	23 2d       	mov	r18, r3
+    104c:	2f 7e       	andi	r18, 0xEF	; 239
+    104e:	b2 2e       	mov	r11, r18
+    1050:	2a e0       	ldi	r18, 0x0A	; 10
+    1052:	30 e0       	ldi	r19, 0x00	; 0
+    1054:	25 c0       	rjmp	.+74     	; 0x10a0 <vfprintf+0x27c>
+    1056:	93 2d       	mov	r25, r3
+    1058:	99 7f       	andi	r25, 0xF9	; 249
+    105a:	b9 2e       	mov	r11, r25
+    105c:	8f 36       	cpi	r24, 0x6F	; 111
+    105e:	c1 f0       	breq	.+48     	; 0x1090 <vfprintf+0x26c>
+    1060:	18 f4       	brcc	.+6      	; 0x1068 <vfprintf+0x244>
+    1062:	88 35       	cpi	r24, 0x58	; 88
+    1064:	79 f0       	breq	.+30     	; 0x1084 <vfprintf+0x260>
+    1066:	b5 c0       	rjmp	.+362    	; 0x11d2 <vfprintf+0x3ae>
+    1068:	80 37       	cpi	r24, 0x70	; 112
+    106a:	19 f0       	breq	.+6      	; 0x1072 <vfprintf+0x24e>
+    106c:	88 37       	cpi	r24, 0x78	; 120
+    106e:	21 f0       	breq	.+8      	; 0x1078 <vfprintf+0x254>
+    1070:	b0 c0       	rjmp	.+352    	; 0x11d2 <vfprintf+0x3ae>
+    1072:	e9 2f       	mov	r30, r25
+    1074:	e0 61       	ori	r30, 0x10	; 16
+    1076:	be 2e       	mov	r11, r30
+    1078:	b4 fe       	sbrs	r11, 4
+    107a:	0d c0       	rjmp	.+26     	; 0x1096 <vfprintf+0x272>
+    107c:	fb 2d       	mov	r31, r11
+    107e:	f4 60       	ori	r31, 0x04	; 4
+    1080:	bf 2e       	mov	r11, r31
+    1082:	09 c0       	rjmp	.+18     	; 0x1096 <vfprintf+0x272>
+    1084:	34 fe       	sbrs	r3, 4
+    1086:	0a c0       	rjmp	.+20     	; 0x109c <vfprintf+0x278>
+    1088:	29 2f       	mov	r18, r25
+    108a:	26 60       	ori	r18, 0x06	; 6
+    108c:	b2 2e       	mov	r11, r18
+    108e:	06 c0       	rjmp	.+12     	; 0x109c <vfprintf+0x278>
+    1090:	28 e0       	ldi	r18, 0x08	; 8
+    1092:	30 e0       	ldi	r19, 0x00	; 0
+    1094:	05 c0       	rjmp	.+10     	; 0x10a0 <vfprintf+0x27c>
+    1096:	20 e1       	ldi	r18, 0x10	; 16
+    1098:	30 e0       	ldi	r19, 0x00	; 0
+    109a:	02 c0       	rjmp	.+4      	; 0x10a0 <vfprintf+0x27c>
+    109c:	20 e1       	ldi	r18, 0x10	; 16
+    109e:	32 e0       	ldi	r19, 0x02	; 2
+    10a0:	f8 01       	movw	r30, r16
+    10a2:	b7 fe       	sbrs	r11, 7
+    10a4:	07 c0       	rjmp	.+14     	; 0x10b4 <vfprintf+0x290>
+    10a6:	60 81       	ld	r22, Z
+    10a8:	71 81       	ldd	r23, Z+1	; 0x01
+    10aa:	82 81       	ldd	r24, Z+2	; 0x02
+    10ac:	93 81       	ldd	r25, Z+3	; 0x03
+    10ae:	0c 5f       	subi	r16, 0xFC	; 252
+    10b0:	1f 4f       	sbci	r17, 0xFF	; 255
+    10b2:	06 c0       	rjmp	.+12     	; 0x10c0 <vfprintf+0x29c>
+    10b4:	60 81       	ld	r22, Z
+    10b6:	71 81       	ldd	r23, Z+1	; 0x01
+    10b8:	80 e0       	ldi	r24, 0x00	; 0
+    10ba:	90 e0       	ldi	r25, 0x00	; 0
+    10bc:	0e 5f       	subi	r16, 0xFE	; 254
+    10be:	1f 4f       	sbci	r17, 0xFF	; 255
+    10c0:	a3 01       	movw	r20, r6
+    10c2:	0e 94 45 09 	call	0x128a	; 0x128a <__ultoa_invert>
+    10c6:	88 2e       	mov	r8, r24
+    10c8:	86 18       	sub	r8, r6
+    10ca:	fb 2d       	mov	r31, r11
+    10cc:	ff 77       	andi	r31, 0x7F	; 127
+    10ce:	3f 2e       	mov	r3, r31
+    10d0:	36 fe       	sbrs	r3, 6
+    10d2:	0d c0       	rjmp	.+26     	; 0x10ee <vfprintf+0x2ca>
+    10d4:	23 2d       	mov	r18, r3
+    10d6:	2e 7f       	andi	r18, 0xFE	; 254
+    10d8:	a2 2e       	mov	r10, r18
+    10da:	89 14       	cp	r8, r9
+    10dc:	58 f4       	brcc	.+22     	; 0x10f4 <vfprintf+0x2d0>
+    10de:	34 fe       	sbrs	r3, 4
+    10e0:	0b c0       	rjmp	.+22     	; 0x10f8 <vfprintf+0x2d4>
+    10e2:	32 fc       	sbrc	r3, 2
+    10e4:	09 c0       	rjmp	.+18     	; 0x10f8 <vfprintf+0x2d4>
+    10e6:	83 2d       	mov	r24, r3
+    10e8:	8e 7e       	andi	r24, 0xEE	; 238
+    10ea:	a8 2e       	mov	r10, r24
+    10ec:	05 c0       	rjmp	.+10     	; 0x10f8 <vfprintf+0x2d4>
+    10ee:	b8 2c       	mov	r11, r8
+    10f0:	a3 2c       	mov	r10, r3
+    10f2:	03 c0       	rjmp	.+6      	; 0x10fa <vfprintf+0x2d6>
+    10f4:	b8 2c       	mov	r11, r8
+    10f6:	01 c0       	rjmp	.+2      	; 0x10fa <vfprintf+0x2d6>
+    10f8:	b9 2c       	mov	r11, r9
+    10fa:	a4 fe       	sbrs	r10, 4
+    10fc:	0f c0       	rjmp	.+30     	; 0x111c <vfprintf+0x2f8>
+    10fe:	fe 01       	movw	r30, r28
+    1100:	e8 0d       	add	r30, r8
+    1102:	f1 1d       	adc	r31, r1
+    1104:	80 81       	ld	r24, Z
+    1106:	80 33       	cpi	r24, 0x30	; 48
+    1108:	21 f4       	brne	.+8      	; 0x1112 <vfprintf+0x2ee>
+    110a:	9a 2d       	mov	r25, r10
+    110c:	99 7e       	andi	r25, 0xE9	; 233
+    110e:	a9 2e       	mov	r10, r25
+    1110:	09 c0       	rjmp	.+18     	; 0x1124 <vfprintf+0x300>
+    1112:	a2 fe       	sbrs	r10, 2
+    1114:	06 c0       	rjmp	.+12     	; 0x1122 <vfprintf+0x2fe>
+    1116:	b3 94       	inc	r11
+    1118:	b3 94       	inc	r11
+    111a:	04 c0       	rjmp	.+8      	; 0x1124 <vfprintf+0x300>
+    111c:	8a 2d       	mov	r24, r10
+    111e:	86 78       	andi	r24, 0x86	; 134
+    1120:	09 f0       	breq	.+2      	; 0x1124 <vfprintf+0x300>
+    1122:	b3 94       	inc	r11
+    1124:	a3 fc       	sbrc	r10, 3
+    1126:	11 c0       	rjmp	.+34     	; 0x114a <vfprintf+0x326>
+    1128:	a0 fe       	sbrs	r10, 0
+    112a:	06 c0       	rjmp	.+12     	; 0x1138 <vfprintf+0x314>
+    112c:	b2 14       	cp	r11, r2
+    112e:	88 f4       	brcc	.+34     	; 0x1152 <vfprintf+0x32e>
+    1130:	28 0c       	add	r2, r8
+    1132:	92 2c       	mov	r9, r2
+    1134:	9b 18       	sub	r9, r11
+    1136:	0e c0       	rjmp	.+28     	; 0x1154 <vfprintf+0x330>
+    1138:	b2 14       	cp	r11, r2
+    113a:	60 f4       	brcc	.+24     	; 0x1154 <vfprintf+0x330>
+    113c:	b6 01       	movw	r22, r12
+    113e:	80 e2       	ldi	r24, 0x20	; 32
+    1140:	90 e0       	ldi	r25, 0x00	; 0
+    1142:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+    1146:	b3 94       	inc	r11
+    1148:	f7 cf       	rjmp	.-18     	; 0x1138 <vfprintf+0x314>
+    114a:	b2 14       	cp	r11, r2
+    114c:	18 f4       	brcc	.+6      	; 0x1154 <vfprintf+0x330>
+    114e:	2b 18       	sub	r2, r11
+    1150:	02 c0       	rjmp	.+4      	; 0x1156 <vfprintf+0x332>
+    1152:	98 2c       	mov	r9, r8
+    1154:	21 2c       	mov	r2, r1
+    1156:	a4 fe       	sbrs	r10, 4
+    1158:	10 c0       	rjmp	.+32     	; 0x117a <vfprintf+0x356>
+    115a:	b6 01       	movw	r22, r12
+    115c:	80 e3       	ldi	r24, 0x30	; 48
+    115e:	90 e0       	ldi	r25, 0x00	; 0
+    1160:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+    1164:	a2 fe       	sbrs	r10, 2
+    1166:	17 c0       	rjmp	.+46     	; 0x1196 <vfprintf+0x372>
+    1168:	a1 fc       	sbrc	r10, 1
+    116a:	03 c0       	rjmp	.+6      	; 0x1172 <vfprintf+0x34e>
+    116c:	88 e7       	ldi	r24, 0x78	; 120
+    116e:	90 e0       	ldi	r25, 0x00	; 0
+    1170:	02 c0       	rjmp	.+4      	; 0x1176 <vfprintf+0x352>
+    1172:	88 e5       	ldi	r24, 0x58	; 88
+    1174:	90 e0       	ldi	r25, 0x00	; 0
+    1176:	b6 01       	movw	r22, r12
+    1178:	0c c0       	rjmp	.+24     	; 0x1192 <vfprintf+0x36e>
+    117a:	8a 2d       	mov	r24, r10
+    117c:	86 78       	andi	r24, 0x86	; 134
+    117e:	59 f0       	breq	.+22     	; 0x1196 <vfprintf+0x372>
+    1180:	a1 fe       	sbrs	r10, 1
+    1182:	02 c0       	rjmp	.+4      	; 0x1188 <vfprintf+0x364>
+    1184:	8b e2       	ldi	r24, 0x2B	; 43
+    1186:	01 c0       	rjmp	.+2      	; 0x118a <vfprintf+0x366>
+    1188:	80 e2       	ldi	r24, 0x20	; 32
+    118a:	a7 fc       	sbrc	r10, 7
+    118c:	8d e2       	ldi	r24, 0x2D	; 45
+    118e:	b6 01       	movw	r22, r12
+    1190:	90 e0       	ldi	r25, 0x00	; 0
+    1192:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+    1196:	89 14       	cp	r8, r9
+    1198:	38 f4       	brcc	.+14     	; 0x11a8 <vfprintf+0x384>
+    119a:	b6 01       	movw	r22, r12
+    119c:	80 e3       	ldi	r24, 0x30	; 48
+    119e:	90 e0       	ldi	r25, 0x00	; 0
+    11a0:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+    11a4:	9a 94       	dec	r9
+    11a6:	f7 cf       	rjmp	.-18     	; 0x1196 <vfprintf+0x372>
+    11a8:	8a 94       	dec	r8
+    11aa:	f3 01       	movw	r30, r6
+    11ac:	e8 0d       	add	r30, r8
+    11ae:	f1 1d       	adc	r31, r1
+    11b0:	80 81       	ld	r24, Z
+    11b2:	b6 01       	movw	r22, r12
+    11b4:	90 e0       	ldi	r25, 0x00	; 0
+    11b6:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+    11ba:	81 10       	cpse	r8, r1
+    11bc:	f5 cf       	rjmp	.-22     	; 0x11a8 <vfprintf+0x384>
+    11be:	22 20       	and	r2, r2
+    11c0:	09 f4       	brne	.+2      	; 0x11c4 <vfprintf+0x3a0>
+    11c2:	42 ce       	rjmp	.-892    	; 0xe48 <vfprintf+0x24>
+    11c4:	b6 01       	movw	r22, r12
+    11c6:	80 e2       	ldi	r24, 0x20	; 32
+    11c8:	90 e0       	ldi	r25, 0x00	; 0
+    11ca:	0e 94 09 09 	call	0x1212	; 0x1212 <fputc>
+    11ce:	2a 94       	dec	r2
+    11d0:	f6 cf       	rjmp	.-20     	; 0x11be <vfprintf+0x39a>
+    11d2:	f6 01       	movw	r30, r12
+    11d4:	86 81       	ldd	r24, Z+6	; 0x06
+    11d6:	97 81       	ldd	r25, Z+7	; 0x07
+    11d8:	02 c0       	rjmp	.+4      	; 0x11de <vfprintf+0x3ba>
+    11da:	8f ef       	ldi	r24, 0xFF	; 255
+    11dc:	9f ef       	ldi	r25, 0xFF	; 255
+    11de:	2b 96       	adiw	r28, 0x0b	; 11
+    11e0:	e2 e1       	ldi	r30, 0x12	; 18
+    11e2:	0c 94 bf 09 	jmp	0x137e	; 0x137e <__epilogue_restores__>
+
+000011e6 <strnlen_P>:
+    11e6:	fc 01       	movw	r30, r24
+    11e8:	05 90       	lpm	r0, Z+
+    11ea:	61 50       	subi	r22, 0x01	; 1
+    11ec:	70 40       	sbci	r23, 0x00	; 0
+    11ee:	01 10       	cpse	r0, r1
+    11f0:	d8 f7       	brcc	.-10     	; 0x11e8 <strnlen_P+0x2>
+    11f2:	80 95       	com	r24
+    11f4:	90 95       	com	r25
+    11f6:	8e 0f       	add	r24, r30
+    11f8:	9f 1f       	adc	r25, r31
+    11fa:	08 95       	ret
+
+000011fc <strnlen>:
+    11fc:	fc 01       	movw	r30, r24
+    11fe:	61 50       	subi	r22, 0x01	; 1
+    1200:	70 40       	sbci	r23, 0x00	; 0
+    1202:	01 90       	ld	r0, Z+
+    1204:	01 10       	cpse	r0, r1
+    1206:	d8 f7       	brcc	.-10     	; 0x11fe <strnlen+0x2>
+    1208:	80 95       	com	r24
+    120a:	90 95       	com	r25
+    120c:	8e 0f       	add	r24, r30
+    120e:	9f 1f       	adc	r25, r31
+    1210:	08 95       	ret
+
+00001212 <fputc>:
+    1212:	0f 93       	push	r16
+    1214:	1f 93       	push	r17
+    1216:	cf 93       	push	r28
+    1218:	df 93       	push	r29
+    121a:	fb 01       	movw	r30, r22
+    121c:	23 81       	ldd	r18, Z+3	; 0x03
+    121e:	21 fd       	sbrc	r18, 1
+    1220:	03 c0       	rjmp	.+6      	; 0x1228 <fputc+0x16>
+    1222:	8f ef       	ldi	r24, 0xFF	; 255
+    1224:	9f ef       	ldi	r25, 0xFF	; 255
+    1226:	2c c0       	rjmp	.+88     	; 0x1280 <fputc+0x6e>
+    1228:	22 ff       	sbrs	r18, 2
+    122a:	16 c0       	rjmp	.+44     	; 0x1258 <fputc+0x46>
+    122c:	46 81       	ldd	r20, Z+6	; 0x06
+    122e:	57 81       	ldd	r21, Z+7	; 0x07
+    1230:	24 81       	ldd	r18, Z+4	; 0x04
+    1232:	35 81       	ldd	r19, Z+5	; 0x05
+    1234:	42 17       	cp	r20, r18
+    1236:	53 07       	cpc	r21, r19
+    1238:	44 f4       	brge	.+16     	; 0x124a <fputc+0x38>
+    123a:	a0 81       	ld	r26, Z
+    123c:	b1 81       	ldd	r27, Z+1	; 0x01
+    123e:	9d 01       	movw	r18, r26
+    1240:	2f 5f       	subi	r18, 0xFF	; 255
+    1242:	3f 4f       	sbci	r19, 0xFF	; 255
+    1244:	31 83       	std	Z+1, r19	; 0x01
+    1246:	20 83       	st	Z, r18
+    1248:	8c 93       	st	X, r24
+    124a:	26 81       	ldd	r18, Z+6	; 0x06
+    124c:	37 81       	ldd	r19, Z+7	; 0x07
+    124e:	2f 5f       	subi	r18, 0xFF	; 255
+    1250:	3f 4f       	sbci	r19, 0xFF	; 255
+    1252:	37 83       	std	Z+7, r19	; 0x07
+    1254:	26 83       	std	Z+6, r18	; 0x06
+    1256:	14 c0       	rjmp	.+40     	; 0x1280 <fputc+0x6e>
+    1258:	8b 01       	movw	r16, r22
+    125a:	ec 01       	movw	r28, r24
+    125c:	fb 01       	movw	r30, r22
+    125e:	00 84       	ldd	r0, Z+8	; 0x08
+    1260:	f1 85       	ldd	r31, Z+9	; 0x09
+    1262:	e0 2d       	mov	r30, r0
+    1264:	09 95       	icall
+    1266:	89 2b       	or	r24, r25
+    1268:	e1 f6       	brne	.-72     	; 0x1222 <fputc+0x10>
+    126a:	d8 01       	movw	r26, r16
+    126c:	16 96       	adiw	r26, 0x06	; 6
+    126e:	8d 91       	ld	r24, X+
+    1270:	9c 91       	ld	r25, X
+    1272:	17 97       	sbiw	r26, 0x07	; 7
+    1274:	01 96       	adiw	r24, 0x01	; 1
+    1276:	17 96       	adiw	r26, 0x07	; 7
+    1278:	9c 93       	st	X, r25
+    127a:	8e 93       	st	-X, r24
+    127c:	16 97       	sbiw	r26, 0x06	; 6
+    127e:	ce 01       	movw	r24, r28
+    1280:	df 91       	pop	r29
+    1282:	cf 91       	pop	r28
+    1284:	1f 91       	pop	r17
+    1286:	0f 91       	pop	r16
+    1288:	08 95       	ret
+
+0000128a <__ultoa_invert>:
+    128a:	fa 01       	movw	r30, r20
+    128c:	aa 27       	eor	r26, r26
+    128e:	28 30       	cpi	r18, 0x08	; 8
+    1290:	51 f1       	breq	.+84     	; 0x12e6 <__ultoa_invert+0x5c>
+    1292:	20 31       	cpi	r18, 0x10	; 16
+    1294:	81 f1       	breq	.+96     	; 0x12f6 <__ultoa_invert+0x6c>
+    1296:	e8 94       	clt
+    1298:	6f 93       	push	r22
+    129a:	6e 7f       	andi	r22, 0xFE	; 254
+    129c:	6e 5f       	subi	r22, 0xFE	; 254
+    129e:	7f 4f       	sbci	r23, 0xFF	; 255
+    12a0:	8f 4f       	sbci	r24, 0xFF	; 255
+    12a2:	9f 4f       	sbci	r25, 0xFF	; 255
+    12a4:	af 4f       	sbci	r26, 0xFF	; 255
+    12a6:	b1 e0       	ldi	r27, 0x01	; 1
+    12a8:	3e d0       	rcall	.+124    	; 0x1326 <__ultoa_invert+0x9c>
+    12aa:	b4 e0       	ldi	r27, 0x04	; 4
+    12ac:	3c d0       	rcall	.+120    	; 0x1326 <__ultoa_invert+0x9c>
+    12ae:	67 0f       	add	r22, r23
+    12b0:	78 1f       	adc	r23, r24
+    12b2:	89 1f       	adc	r24, r25
+    12b4:	9a 1f       	adc	r25, r26
+    12b6:	a1 1d       	adc	r26, r1
+    12b8:	68 0f       	add	r22, r24
+    12ba:	79 1f       	adc	r23, r25
+    12bc:	8a 1f       	adc	r24, r26
+    12be:	91 1d       	adc	r25, r1
+    12c0:	a1 1d       	adc	r26, r1
+    12c2:	6a 0f       	add	r22, r26
+    12c4:	71 1d       	adc	r23, r1
+    12c6:	81 1d       	adc	r24, r1
+    12c8:	91 1d       	adc	r25, r1
+    12ca:	a1 1d       	adc	r26, r1
+    12cc:	20 d0       	rcall	.+64     	; 0x130e <__ultoa_invert+0x84>
+    12ce:	09 f4       	brne	.+2      	; 0x12d2 <__ultoa_invert+0x48>
+    12d0:	68 94       	set
+    12d2:	3f 91       	pop	r19
+    12d4:	2a e0       	ldi	r18, 0x0A	; 10
+    12d6:	26 9f       	mul	r18, r22
+    12d8:	11 24       	eor	r1, r1
+    12da:	30 19       	sub	r19, r0
+    12dc:	30 5d       	subi	r19, 0xD0	; 208
+    12de:	31 93       	st	Z+, r19
+    12e0:	de f6       	brtc	.-74     	; 0x1298 <__ultoa_invert+0xe>
+    12e2:	cf 01       	movw	r24, r30
+    12e4:	08 95       	ret
+    12e6:	46 2f       	mov	r20, r22
+    12e8:	47 70       	andi	r20, 0x07	; 7
+    12ea:	40 5d       	subi	r20, 0xD0	; 208
+    12ec:	41 93       	st	Z+, r20
+    12ee:	b3 e0       	ldi	r27, 0x03	; 3
+    12f0:	0f d0       	rcall	.+30     	; 0x1310 <__ultoa_invert+0x86>
+    12f2:	c9 f7       	brne	.-14     	; 0x12e6 <__ultoa_invert+0x5c>
+    12f4:	f6 cf       	rjmp	.-20     	; 0x12e2 <__ultoa_invert+0x58>
+    12f6:	46 2f       	mov	r20, r22
+    12f8:	4f 70       	andi	r20, 0x0F	; 15
+    12fa:	40 5d       	subi	r20, 0xD0	; 208
+    12fc:	4a 33       	cpi	r20, 0x3A	; 58
+    12fe:	18 f0       	brcs	.+6      	; 0x1306 <__ultoa_invert+0x7c>
+    1300:	49 5d       	subi	r20, 0xD9	; 217
+    1302:	31 fd       	sbrc	r19, 1
+    1304:	40 52       	subi	r20, 0x20	; 32
+    1306:	41 93       	st	Z+, r20
+    1308:	02 d0       	rcall	.+4      	; 0x130e <__ultoa_invert+0x84>
+    130a:	a9 f7       	brne	.-22     	; 0x12f6 <__ultoa_invert+0x6c>
+    130c:	ea cf       	rjmp	.-44     	; 0x12e2 <__ultoa_invert+0x58>
+    130e:	b4 e0       	ldi	r27, 0x04	; 4
+    1310:	a6 95       	lsr	r26
+    1312:	97 95       	ror	r25
+    1314:	87 95       	ror	r24
+    1316:	77 95       	ror	r23
+    1318:	67 95       	ror	r22
+    131a:	ba 95       	dec	r27
+    131c:	c9 f7       	brne	.-14     	; 0x1310 <__ultoa_invert+0x86>
+    131e:	00 97       	sbiw	r24, 0x00	; 0
+    1320:	61 05       	cpc	r22, r1
+    1322:	71 05       	cpc	r23, r1
+    1324:	08 95       	ret
+    1326:	9b 01       	movw	r18, r22
+    1328:	ac 01       	movw	r20, r24
+    132a:	0a 2e       	mov	r0, r26
+    132c:	06 94       	lsr	r0
+    132e:	57 95       	ror	r21
+    1330:	47 95       	ror	r20
+    1332:	37 95       	ror	r19
+    1334:	27 95       	ror	r18
+    1336:	ba 95       	dec	r27
+    1338:	c9 f7       	brne	.-14     	; 0x132c <__ultoa_invert+0xa2>
+    133a:	62 0f       	add	r22, r18
+    133c:	73 1f       	adc	r23, r19
+    133e:	84 1f       	adc	r24, r20
+    1340:	95 1f       	adc	r25, r21
+    1342:	a0 1d       	adc	r26, r0
+    1344:	08 95       	ret
+
+00001346 <__prologue_saves__>:
+    1346:	2f 92       	push	r2
+    1348:	3f 92       	push	r3
+    134a:	4f 92       	push	r4
+    134c:	5f 92       	push	r5
+    134e:	6f 92       	push	r6
+    1350:	7f 92       	push	r7
+    1352:	8f 92       	push	r8
+    1354:	9f 92       	push	r9
+    1356:	af 92       	push	r10
+    1358:	bf 92       	push	r11
+    135a:	cf 92       	push	r12
+    135c:	df 92       	push	r13
+    135e:	ef 92       	push	r14
+    1360:	ff 92       	push	r15
+    1362:	0f 93       	push	r16
+    1364:	1f 93       	push	r17
+    1366:	cf 93       	push	r28
+    1368:	df 93       	push	r29
+    136a:	cd b7       	in	r28, 0x3d	; 61
+    136c:	de b7       	in	r29, 0x3e	; 62
+    136e:	ca 1b       	sub	r28, r26
+    1370:	db 0b       	sbc	r29, r27
+    1372:	0f b6       	in	r0, 0x3f	; 63
+    1374:	f8 94       	cli
+    1376:	de bf       	out	0x3e, r29	; 62
+    1378:	0f be       	out	0x3f, r0	; 63
+    137a:	cd bf       	out	0x3d, r28	; 61
+    137c:	09 94       	ijmp
+
+0000137e <__epilogue_restores__>:
+    137e:	2a 88       	ldd	r2, Y+18	; 0x12
+    1380:	39 88       	ldd	r3, Y+17	; 0x11
+    1382:	48 88       	ldd	r4, Y+16	; 0x10
+    1384:	5f 84       	ldd	r5, Y+15	; 0x0f
+    1386:	6e 84       	ldd	r6, Y+14	; 0x0e
+    1388:	7d 84       	ldd	r7, Y+13	; 0x0d
+    138a:	8c 84       	ldd	r8, Y+12	; 0x0c
+    138c:	9b 84       	ldd	r9, Y+11	; 0x0b
+    138e:	aa 84       	ldd	r10, Y+10	; 0x0a
+    1390:	b9 84       	ldd	r11, Y+9	; 0x09
+    1392:	c8 84       	ldd	r12, Y+8	; 0x08
+    1394:	df 80       	ldd	r13, Y+7	; 0x07
+    1396:	ee 80       	ldd	r14, Y+6	; 0x06
+    1398:	fd 80       	ldd	r15, Y+5	; 0x05
+    139a:	0c 81       	ldd	r16, Y+4	; 0x04
+    139c:	1b 81       	ldd	r17, Y+3	; 0x03
+    139e:	aa 81       	ldd	r26, Y+2	; 0x02
+    13a0:	b9 81       	ldd	r27, Y+1	; 0x01
+    13a2:	ce 0f       	add	r28, r30
+    13a4:	d1 1d       	adc	r29, r1
+    13a6:	0f b6       	in	r0, 0x3f	; 63
+    13a8:	f8 94       	cli
+    13aa:	de bf       	out	0x3e, r29	; 62
+    13ac:	0f be       	out	0x3f, r0	; 63
+    13ae:	cd bf       	out	0x3d, r28	; 61
+    13b0:	ed 01       	movw	r28, r26
+    13b2:	08 95       	ret
+
+000013b4 <_exit>:
+    13b4:	f8 94       	cli
+
+000013b6 <__stop_program>:
+    13b6:	ff cf       	rjmp	.-2      	; 0x13b6 <__stop_program>
